@@ -21,23 +21,23 @@
 
 ### Agent-friendly
 
-- [ ] P0 — Phase 1: Engine schema contracts & package scaffold (`latent/`)
-  - **Scope:** Define typed request/response models matching `schema_version: "1.0"` (`stance`, `valence`, `arousal_rage`, `substance`, `sarcasm`, `calibration`) and `EngineBackend` protocol; add `tests/` with schema validation, clamping, and serialization unit tests.
-  - **Acceptance:** `pytest` passes schema & contract tests offline; `AGENTS.md` Commands updated with the test command.
+- [x] P0 — Phase 1: Engine schema contracts & package scaffold (`latent/`)
+  - **Scope:** Implemented Pydantic v2 `schema_version: "1.0"` contracts (`latent/schemas.py`), `EngineBackend` protocol + deterministic bilingual `LexiconBaselineBackend` + optional `OllamaBackend` (`latent/backend.py`), `LatentEngine` facade (`latent/engine.py`), and offline tests (`tests/test_engine.py`).
+  - **Verification:** `python3 -m unittest discover -s tests -v` (9/9 passing).
 
-- [ ] P1 — Phase 4: CLI (`latent analyze` / `analyze-batch`) & local FastAPI service (`POST /v1/analyze`, `/v1/analyze/batch`)
-  - **Scope:** Expose both real-time single-item and batch inference over the unified `EngineBackend` interface for the User-Side Wellbeing-Aware Re-ranker and Topic-Based Sentiment Polling Engine.
-  - **Acceptance:** End-to-end smoke tests pass with a deterministic/mock backend and conform 100% to `docs/specs/sentiment-stance-engine-spec.md`.
+- [x] P1 — Phase 4: CLI (`python3 -m latent analyze` / `analyze-batch` / `eval` / `serve`) & local FastAPI service (`POST /v1/analyze`, `/v1/analyze/batch`)
+  - **Scope:** Implemented `latent/cli.py` and `latent/api.py`, exposing single-item and batch inference over `EngineBackend`.
+  - **Verification:** FastAPI `TestClient` and CLI subprocess smoke checks passing in `tests/test_engine.py`.
 
 ### Author-driven
 
-- [ ] P0 — Phase 2: Traditional Chinese (`zh-Hant`) & cross-lingual sarcasm + target-stance evaluation dataset (`eval/`)
-  - **Scope:** Curate labeled evaluation slices covering `zh-Hant` social platforms (PTT, Threads, Dcard, YouTube) and English discussions, explicitly separating sarcasm inversion, target-aware stance (`support | oppose | neutral | unrelated`), rage-bait/arousal, and substance.
-  - **Acceptance:** Versioned `eval/` dataset + automated scoring script reporting per-dimension macro-F1, sarcasm slice accuracy, and calibration metrics (ECE / Brier score).
+- [ ] P0 — Phase 2: Expand Traditional Chinese (`zh-Hant`) & cross-lingual sarcasm + target-stance evaluation dataset (`eval/`)
+  - **Scope:** Starter 20-item `eval/seed_v1.jsonl` and automated scoring script (`latent/metrics.py`) are live; expand to a larger human-verified multi-platform benchmark (PTT, Threads, Dcard, YouTube) with harder implicit sarcasm and target-stance pairs.
+  - **Acceptance:** Expanded `eval/` dataset + automated scoring script reporting per-dimension macro-F1, sarcasm slice accuracy, and calibration metrics (ECE / Brier score).
 
-- [ ] P1 — Phase 3: Reproducible local baseline models & confidence calibration
-  - **Scope:** Evaluate lightweight fine-tuned encoder tier (e.g., DeBERTa / multilingual encoder) and local small-LLM distillation tier (Ollama), applying temperature scaling to calibrate output probabilities.
-  - **Acceptance:** Baseline evaluation report checked into the repo with reproducible commands, meeting target latency (`<= 50 ms` encoder tier) and schema compliance (100%).
+- [ ] P1 — Phase 3: Train/evaluate neural encoder & local small-LLM distillation backends with probability calibration
+  - **Scope:** Heuristic `LexiconBaselineBackend` (`latent-baseline-lexicon-v1`) is live as the baseline floor (`eval/seed_v1.jsonl`: stance F1 0.9222, valence F1 0.9221, arousal F1 1.0000, substance F1 0.8519, sarcasm slice recall 1.0000, schema 100%). Next, evaluate fine-tuned encoders (DeBERTa / multilingual encoder) and local small-LLM distillation (Ollama) with temperature scaling.
+  - **Acceptance:** Neural/distilled baseline evaluation report checked into the repo beating or matching the heuristic baseline on an expanded `eval/` set with calibrated probabilities (low ECE) and `<= 50 ms` encoder-tier latency.
 
 - [ ] P2 — Archive or clean up legacy CS5246 r/Singapore folders (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`)
   - **Decision needed:** Now that Git history (`cff7ab1`) preserves the CS5246 snapshot and `SingaRoar` hosts the live r/Singapore dashboard, decide whether to remove legacy folders on `main` or move them under an archive directory.

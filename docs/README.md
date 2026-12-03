@@ -15,7 +15,7 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 
 | Feature / scope | Main folders | Start reading |
 | --- | --- | --- |
-| Multi-Dimensional Sentiment & Stance Engine | `docs/specs/`, planned `latent/` & `eval/` | `specs/sentiment-stance-engine-spec.md`, `TODO.md` |
+| Multi-Dimensional Sentiment & Stance Engine | `latent/`, `eval/`, `tests/`, `docs/specs/` | `specs/sentiment-stance-engine-spec.md`, `TODO.md` |
 | Data collection (Arctic Shift, PRAW) — legacy | `data_scrape/` | `specs/pipeline-spec.md`, `tech/tech-stack.md` (Data Sources) |
 | Preprocessing & Singlish handling (Stages 1–5) | `preprocessing/`, `utilities/` | `rules/pipeline-rules.md`, `specs/pipeline-spec.md` |
 | Modelling: vectors, emotions, clustering (Stages 6–8) | `modelling/` | `specs/pipeline-spec.md`, `tech/tech-stack.md` (Key Models) |

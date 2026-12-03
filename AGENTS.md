@@ -4,13 +4,14 @@ Root instructions and **repo-wide non-regression invariants** for Latent. Latent
 
 ## Commands
 
-There is no automated test suite yet. Run the smallest relevant check first:
+Run the engine unit tests, baseline evaluation, or relevant syntax checks before finishing:
 
 ```bash
-python -m py_compile <module>.py   # Syntax-check a Python module
-python scripts/convert_notebooks.py  # Sanitize and validate notebooks (strip outputs, dual-env setup)
-make lint                          # Frontend ESLint (needs `make install-frontend` first)
-make build                         # Frontend production build
+python3 -m unittest discover -s tests -v              # Core schema, baseline, API, CLI, and eval tests
+python3 -m latent eval --dataset eval/seed_v1.jsonl    # Reproducible F1, ECE, Brier, and latency report
+python3 -m py_compile latent/*.py                      # Syntax-check engine modules
+python3 scripts/convert_notebooks.py                   # Sanitize and validate legacy notebooks
+make lint                                              # Legacy frontend ESLint
 ```
 
 ## Boundaries

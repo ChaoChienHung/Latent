@@ -55,6 +55,15 @@ Active engine development is tracked in [TODO.md](TODO.md) and specified in [doc
 
 ```text
 Latent/
+├── latent/                                   # Core Sentiment & Stance Engine package
+│   ├── schemas.py                            # v1.0 Pydantic request/response & bounds contracts
+│   ├── backend.py                            # EngineBackend protocol, LexiconBaseline, OllamaBackend
+│   ├── engine.py                             # LatentEngine library facade
+│   ├── api.py                                # Local FastAPI service (/health, /v1/analyze, /v1/analyze/batch)
+│   ├── metrics.py                            # Macro-F1, ECE, Brier score, and latency evaluation
+│   └── cli.py                                # `python3 -m latent` CLI (analyze, analyze-batch, eval, serve)
+├── eval/                                     # Labeled zh-Hant & cross-lingual evaluation sets (seed_v1.jsonl)
+├── tests/                                    # Offline unit, FastAPI TestClient, CLI, and eval tests
 ├── docs/
 │   ├── specs/
 │   │   ├── sentiment-stance-engine-spec.md   # Authoritative engine schema & eval contract
@@ -80,6 +89,15 @@ Latent/
 ---
 
 ## 🏃 Everyday Workflow
+
+### Quick start (Core Engine)
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m latent eval --dataset eval/seed_v1.jsonl
+python3 -m latent analyze --text "這更新真是太棒了，修好一個 bug 多出三個新 bug 呢" --target "新版系統更新" --json
+python3 -m latent serve --port 8100
+```
 
 1. Review [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md) and pick the next task from [TODO.md](TODO.md).
 2. Keep input/output schemas, calibration contracts, and unit tests aligned with the spec.
