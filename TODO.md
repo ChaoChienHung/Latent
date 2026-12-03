@@ -1,94 +1,59 @@
 # TODO
 
-> Latent: Singapore Reddit NLP Pipeline — self-refinement of the CS5246 Text Mining (NUS) group project.
-> Unfinished and long-term tasks; completed roadmap phases are kept at the bottom for reference.
+> **Latent**: Multi-Dimensional Sentiment & Stance Engine (`feature/sentiment-stance-engine`).
+> Authoritative schemas, dimensions, and evaluation contracts live in [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md).
 
 ## Task rules
 
 - Write one task per checkbox with a clear outcome and acceptance criteria.
 - Record scope and dependencies only when they affect implementation.
-- Keep long-term ideas here until they are accepted, rejected, or completed.
+- Keep legacy CS5246 tasks archived below for historical context only; do not resume legacy dashboard items unless explicitly requested.
 
 ## Task classification
 
 - `P0..P4` describe importance and impact, not implementation cost.
 - `Agent-friendly`: clear rules and acceptance; can be delegated with little confirmation.
-- `Author-driven`: depends on the owner's judgment, taste, naming, direction, or writing intent.
-- Quick test: if the core is "build it", it leans Agent-friendly; if the core is "decide what it should be or say", it leans Author-driven. High priority does not imply Author-driven.
-
-## Agent-friendly
-
-_First four items carried over from roadmap Phase 5: Future Enhancements._
-
-- [ ] P1 — Add automated unit tests for `utilities/pp_class.py` and `preprocessing`
-  - **Scope:** new `tests/` folder; small golden fixtures, no network or GPU.
-  - **Acceptance:** one command runs the tests and is added to `AGENTS.md` Commands and `docs/agents/evals.md`.
-- [ ] P2 — Add CLI unified pipeline runner (`python -m pipeline.run_all`)
-  - **Acceptance:** runs Stages 1–9 in the order of `docs/workflows/pipeline-workflow.md`; the workflow doc is updated to use it.
-- [ ] P3 — Add Docker / Devcontainer configuration for one-click setup
-  - **Acceptance:** `make install` + `make dev` work inside the container.
-- [ ] P3 — Implement incremental caching for BERT embeddings
-  - **Acceptance:** re-running Stage 6 on unchanged posts skips re-encoding.
-- [ ] P2 — Document the `Recommendations` page (`frontend/src/pages/Recommendations.jsx`) in `docs/specs/dashboard-spec.md`
-  - **Context:** the page and its `/recommendations` route exist but the spec only lists them; no backend endpoint is documented for it.
-  - **Acceptance:** spec describes what the page shows and which data it uses.
-
-## Author-driven
-
-- [ ] P2 — Decide the canonical number of topic clusters
-  - **Decision needed:** `docs/tech/tech-stack.md` and `docs/specs/dashboard-spec.md` say K-Means k=20 (20 topics, `tfidf_cluster` 0–19), while the pipeline workflow example runs `modelling.clustering --k 7`.
-  - **Acceptance:** one value (or the rule for choosing it) is stated in the spec; the workflow example and `CLUSTER_LABELS` agree.
-
-## Discussion
-
-- None.
-
-## Completed
-
-### Phase 1: Repository Restructuring & Attribution ✅
-
-- [x] Initialize Git repository
-- [x] Add comprehensive `.gitignore` (ignore intermediate CSVs, .npz, .npy, .joblib, node_modules)
-- [x] Create `TODO.md` task tracker
-- [x] Create `tech/STACK.md` (now `docs/tech/tech-stack.md`) tech stack reference (30+ technologies)
-- [x] Rewrite `README.md` with NUS CS5246 attribution (collaborators: Hawayo, Cindy Chin, Wkkuu)
-- [x] Remove legacy intermediate files and static emotion PNGs from git
-- [x] Add MIT `LICENSE`
-
-### Phase 2: Notebook & Python Pipeline Organization ✅
-
-- [x] Unify notebooks into a single flat `notebooks/` directory
-- [x] Strip all notebook outputs before commit to keep repository lightweight
-- [x] Add dual-environment auto-detection (`IN_COLAB`) and "Open in Colab" badge to all notebooks
-- [x] Create modular Python scripts for all pipeline stages:
-  - [x] `preprocessing/data_cleaning.py` (Stage 1)
-  - [x] `preprocessing/pos_ner_tagging.py` (Stage 2)
-  - [x] `preprocessing/singlish_normalisation.py` (Stage 3)
-  - [x] `preprocessing/singlish_to_english.py` (Stage 4)
-  - [x] `preprocessing/common_normalisation.py` (Stage 5)
-  - [x] `modelling/vector_space_model.py` (Stage 6)
-  - [x] `modelling/sentiment_analysis.py` (Stage 7)
-  - [x] `modelling/clustering.py` (Stage 8)
-  - [x] `modelling/emotion_inference.py` (CLI inference)
-  - [x] `search/document_search.py` (Stage 9)
-- [x] Provide clean `__init__.py` exports for `preprocessing/`, `modelling/`, and `search/`
-
-### Phase 3: Dashboard & Full-Stack Architecture Split ✅
-
-- [x] Decouple `dashboard-ui/` into independent `backend/` and `frontend/` services
-- [x] `backend/`: Flask 3.0 REST API serving pre-computed models, topic clusters, emotions, and search
-- [x] `frontend/`: React 19 SPA with Chakra UI 3, Recharts, Plotly, and Vite 8 dev proxy
-- [x] Update paths in `backend/app.py` using `Path(__file__).resolve().parent`
-- [x] Rename `sentiment_plots/` to `artifacts/` for general output storage
-- [x] Add root `Makefile` for full-stack commands (`make install`, `make dev`, `make backend`, `make frontend`)
-
-### Phase 4: Data & Utilities Maintenance ✅
-
-- [x] Keep hand-curated linguistic resources intact: `utilities/singlish_dictionary.json`, `utilities/slang_dictionary.csv`
-- [x] Maintain `utilities/pp_class.py` for canonical preprocessing
-- [x] Ensure `.gitkeep` for runtime folders (`backend/data/`, `backend/models/`, `artifacts/emotion_plots/`)
-- [x] Top-level `requirements.txt` and `backend/requirements.txt` synced
+- `Author-driven`: depends on the owner's judgment, taste, naming, direction, or model/dataset design.
 
 ---
 
-*Last updated: 2026-12-03*
+## Active Roadmap — Sentiment & Stance Engine
+
+### Agent-friendly
+
+- [ ] P0 — Phase 1: Engine schema contracts & package scaffold (`latent/`)
+  - **Scope:** Define typed request/response models matching `schema_version: "1.0"` (`stance`, `valence`, `arousal_rage`, `substance`, `sarcasm`, `calibration`) and `EngineBackend` protocol; add `tests/` with schema validation, clamping, and serialization unit tests.
+  - **Acceptance:** `pytest` passes schema & contract tests offline; `AGENTS.md` Commands updated with the test command.
+
+- [ ] P1 — Phase 4: CLI (`latent analyze` / `analyze-batch`) & local FastAPI service (`POST /v1/analyze`, `/v1/analyze/batch`)
+  - **Scope:** Expose both real-time single-item and batch inference over the unified `EngineBackend` interface for the User-Side Wellbeing-Aware Re-ranker and Topic-Based Sentiment Polling Engine.
+  - **Acceptance:** End-to-end smoke tests pass with a deterministic/mock backend and conform 100% to `docs/specs/sentiment-stance-engine-spec.md`.
+
+### Author-driven
+
+- [ ] P0 — Phase 2: Traditional Chinese (`zh-Hant`) & cross-lingual sarcasm + target-stance evaluation dataset (`eval/`)
+  - **Scope:** Curate labeled evaluation slices covering `zh-Hant` social platforms (PTT, Threads, Dcard, YouTube) and English discussions, explicitly separating sarcasm inversion, target-aware stance (`support | oppose | neutral | unrelated`), rage-bait/arousal, and substance.
+  - **Acceptance:** Versioned `eval/` dataset + automated scoring script reporting per-dimension macro-F1, sarcasm slice accuracy, and calibration metrics (ECE / Brier score).
+
+- [ ] P1 — Phase 3: Reproducible local baseline models & confidence calibration
+  - **Scope:** Evaluate lightweight fine-tuned encoder tier (e.g., DeBERTa / multilingual encoder) and local small-LLM distillation tier (Ollama), applying temperature scaling to calibrate output probabilities.
+  - **Acceptance:** Baseline evaluation report checked into the repo with reproducible commands, meeting target latency (`<= 50 ms` encoder tier) and schema compliance (100%).
+
+- [ ] P2 — Archive or clean up legacy CS5246 r/Singapore folders (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`)
+  - **Decision needed:** Now that `main` preserves the CS5246 snapshot and `SingaRoar` hosts the live r/Singapore dashboard, decide whether to remove legacy folders on `feature/sentiment-stance-engine` before merging to `main` or move them under an archive directory.
+  - **Acceptance:** Clean repository map and updated `README.md` / `docs/README.md` once decided.
+
+---
+
+## Legacy Archived (CS5246 v1 Snapshot on `main`)
+
+_Completed phases from the original r/Singapore NLP pipeline refactor (preserved on `main`; live r/Singapore dashboard maintained in `SingaRoar`):_
+
+- [x] Phase 1: Repository Restructuring & NUS CS5246 Attribution (Hawayo, Cindy Chin, Wkkuu)
+- [x] Phase 2: Modular Python Pipeline (`preprocessing/`, `modelling/`, `search/`) & Dual-Env Notebooks
+- [x] Phase 3: Decoupled Flask REST API (`backend/`) + React 19 SPA (`frontend/`)
+- [x] Phase 4: Curated linguistic dictionaries (`utilities/`) & synced requirements
+
+---
+
+*Last updated: 2026-12-04*

@@ -4,7 +4,8 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 
 ## Find by task
 
-- Before editing pipeline code or notebooks: read [rules/pipeline-rules.md](rules/pipeline-rules.md) and [specs/pipeline-spec.md](specs/pipeline-spec.md).
+- Before editing or implementing the core Sentiment & Stance Engine: read [specs/sentiment-stance-engine-spec.md](specs/sentiment-stance-engine-spec.md).
+- Before editing legacy pipeline code or notebooks: read [rules/pipeline-rules.md](rules/pipeline-rules.md) and [specs/pipeline-spec.md](specs/pipeline-spec.md).
 - Before editing `backend/` or `frontend/`: read [rules/dashboard-rules.md](rules/dashboard-rules.md) and [specs/dashboard-spec.md](specs/dashboard-spec.md).
 - To run the pipeline, notebooks, or artifact scripts: follow [workflows/pipeline-workflow.md](workflows/pipeline-workflow.md).
 - Before adding a library or changing a model: check [tech/tech-stack.md](tech/tech-stack.md).
@@ -14,7 +15,8 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 
 | Feature / scope | Main folders | Start reading |
 | --- | --- | --- |
-| Data collection (Arctic Shift, PRAW) | `data_scrape/` | `specs/pipeline-spec.md`, `tech/tech-stack.md` (Data Sources) |
+| Multi-Dimensional Sentiment & Stance Engine | `docs/specs/`, planned `latent/` & `eval/` | `specs/sentiment-stance-engine-spec.md`, `TODO.md` |
+| Data collection (Arctic Shift, PRAW) — legacy | `data_scrape/` | `specs/pipeline-spec.md`, `tech/tech-stack.md` (Data Sources) |
 | Preprocessing & Singlish handling (Stages 1–5) | `preprocessing/`, `utilities/` | `rules/pipeline-rules.md`, `specs/pipeline-spec.md` |
 | Modelling: vectors, emotions, clustering (Stages 6–8) | `modelling/` | `specs/pipeline-spec.md`, `tech/tech-stack.md` (Key Models) |
 | Search & recommendations (Stage 9) | `search/` | `specs/pipeline-spec.md` |

@@ -1,172 +1,107 @@
-# Latent — Singapore Reddit NLP Analytics Pipeline
+# Latent — Multi-Dimensional Sentiment & Stance Engine
 
-> **A self-refinement of the CS5246 Text Mining course project from the National University of Singapore (NUS).**
+> **Core NLP library & local inference service for target-aware stance, multi-dimensional sentiment, rage-bait detection, substance scoring, and sarcasm handling.**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![React 19](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
-[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vitejs.dev/)
-[![Flask](https://img.shields.io/badge/Flask-3.0-black.svg)](https://flask.palletsprojects.com/)
+
+> **Repositioning Notice (`feature/sentiment-stance-engine`)**: Latent originally served as a self-refinement of the NUS CS5246 Text Mining r/Singapore pipeline (archived intact on `main`; the standalone r/Singapore dashboard continues in [SingaRoar](https://github.com/ChaoChienHung/SingaRoar)). On this branch, Latent pivots into a dedicated **Multi-Dimensional Sentiment & Stance Engine** built for local-first inference across downstream applications.
 
 ---
 
-## 🏫 Origins & Acknowledgements
+## 🎯 Why Latent?
 
-This project originated as the **CS5246 Text Mining** final project at the **National University of Singapore (NUS)**. The original collaborators were:
+Standard sentiment analysis reduces human expression to a single positive/negative axis. In real social feeds and public discussions, that fails immediately:
 
-- **[Hawayo](https://github.com/Hawayo)**
-- **[Cindy Chin](https://github.com/cindychin)**
-- **[Wkkuu](https://github.com/wkkuu)**
+1. **Sentiment ≠ Stance**: An angry comment may strongly *support* a policy while attacking its critics, or calmly *oppose* it with evidence.
+2. **Sarcasm Inverts Literal Polarity**: Traditional Chinese and cross-lingual online threads rely heavily on irony and deadpan praise.
+3. **Engagement ≠ Wellbeing or Signal**: High-arousal rage-bait drives clicks without offering informational substance.
 
-Latent represents a **self-refinement** by the author, transforming the academic project into a modular, production-ready NLP system:
-- **Clean modular architecture**: Pipeline stages refactored into dedicated Python packages (`preprocessing/`, `modelling/`, `search/`).
-- **Dual execution modes**: Unified interactive notebooks with auto-detection for both **local environments** (custom GPU/CPU) and **Google Colab** (free T4 GPU).
-- **Separated Full-Stack Dashboard**: Decoupled Flask REST API (`backend/`) and modern React 19 SPA (`frontend/`).
-- **Centralized Artifacts**: Standardized outputs, analytical plot generation, and exploratory Streamlit tools in `artifacts/`.
-- **Comprehensive Documentation**: Complete tech stack references, architecture maps, and reproducibility guides.
+Latent outputs a unified, calibrated JSON profile separating these dimensions so downstream applications can rank, filter, or aggregate discussions cleanly.
 
 ---
 
-## 📖 What This Project Does
+## 🧩 Core Analytical Dimensions
 
-Latent analyzes **posts and comments from r/Singapore** to surface public opinions, trending topics, sentiment patterns, and community engagement dynamics. Raw social media text is processed through a **structured 10-stage NLP pipeline** — from scraping to search and recommendation.
+Full schemas, API endpoints, and calibration contracts live in [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md).
 
-### Key Capabilities
+| Dimension | Output | Role |
+| :--- | :--- | :--- |
+| **Target-Aware Stance** | `stance(target)` (`support`, `oppose`, `neutral`, `unrelated`) + score & confidence | Measures position toward a given topic, entity, or aspect |
+| **Affective Valence** | `valence` (`positive`, `neutral`, `negative`) + polarity score | Captures emotional tone independent of stance |
+| **Arousal & Rage-Bait** | `arousal_rage` (`calm`, `heated`, `rage_bait`) + rage-bait & toxicity scores | Separates constructive debate from inflammatory bait |
+| **Substance & Aspects** | `substance` (`informative`, `conversational`, `low_value`) + extracted `aspects[]` | Scores informational value and extracts discussion facets |
+| **Sarcasm Guard** | `sarcasm` (`is_sarcastic`, confidence, `inversion_applied`) | Detects irony so surface praise does not flip polarity/stance |
 
-| Capability | Description |
-|---|---|
-| 🕸️ **Data Scraping** | Historical archive extraction (Arctic Shift API) + live incremental scraping (PRAW) |
-| 🧹 **Data Cleaning** | URL/bot/noise filtering, deduplication, schema canonicalization |
-| 🏷️ **POS & NER Tagging** | Linguistic annotation using spaCy (`en_core_web_sm`) |
-| 🇸🇬 **Singlish Handling** | Custom regex particle normalization and dictionary-based English translation |
-| 🔤 **Text Normalisation** | Slang expansion, emoji translation, contraction resolution, lemmatization |
-| 📐 **Vector Space Models** | TF-IDF matrices, BM25Okapi retrieval indices, and Sentence-BERT embeddings |
-| 😊 **Emotion Analysis** | 7-class emotion classification via RoBERTa (`anger`, `disgust`, `fear`, `joy`, `neutral`, `sadness`, `surprise`) |
-| 📊 **Topic Clustering** | SVD dimensionality reduction, Silhouette-optimized K-Means clustering, and t-SNE |
-| 🔍 **Document Search** | Hybrid multi-metric search (TF-IDF + BM25 + SBERT) with Centroid Tree search |
-| 📈 **Analytics Dashboard** | Decoupled full-stack React SPA with 20+ interactive visualizations and REST API |
+### Downstream Consumers
 
----
-
-## 🚀 Quick start
-
-### Prerequisites
-
-- **Python 3.11+**
-- **Node.js 18+** and **npm**
-- **uv** (optional, recommended for fast Python package resolution)
-
-### Full-stack dev server
-
-```bash
-# 1. Clone repository
-git clone https://github.com/ChaoChienHung/Latent.git
-cd Latent
-
-# 2. Install all dependencies (backend + frontend)
-make install
-
-# 3. Start backend and frontend concurrently
-make dev
-```
-
-Visit **http://localhost:5173** to view the interactive dashboard. The dashboard needs generated data in `backend/data/` and `backend/models/` (gitignored) — produce them with the [pipeline workflow](docs/workflows/pipeline-workflow.md).
+- **User-Side Wellbeing-Aware Re-ranker**: Local feed re-ranking layer optimizing for user wellbeing, substance, and low rage-bait.
+- **Topic-Based Sentiment Polling Engine**: Multi-platform topic crawler and polling analyzer producing calibrated, de-biased stance distributions and aspect summaries.
 
 ---
 
 ## 📚 Terminology
 
-Shared vocabulary for humans and agents (exact schemas live in `docs/specs/`):
-
-- **Stage (0–9)**: One step of the NLP pipeline, from scraping/cleaning (1) to document search (9). Each stage has a Python module and a matching notebook `notebooks/Stage_<n>_*.ipynb`; Stage 0 is the introduction notebook. Mapping: [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md).
-- **Singlish normalisation**: Stages 3–4 — regex particle normalization, then dictionary-based translation to standard English using the hand-curated `utilities/` dictionaries.
-- **PostVault**: The main processed post dataset (`backend/data/PostVault.csv`) that powers the dashboard; the emotion CSV extends it with RoBERTa predictions.
-- **Topic cluster**: A TF-IDF + K-Means group of posts (`tfidf_cluster` column), mapped to a human-readable label by `CLUSTER_LABELS` in `backend/app.py`.
-- **Emotion classes**: The 7 RoBERTa labels — `anger`, `disgust`, `fear`, `joy`, `neutral`, `sadness`, `surprise`.
-- **Hybrid search**: Ranking documents with TF-IDF cosine, BM25Okapi, and Sentence-BERT scores; Centroid Tree search is a hierarchical k-means centroid tree for approximate nearest-neighbour lookup (`search/document_search.py`).
-- **Dual-environment notebook**: A notebook whose setup cell auto-detects local Jupyter vs Google Colab (`IN_COLAB`).
-- **Artifacts**: Generated plots and exploratory tools in `artifacts/` (not to be confused with gitignored data/model files).
+- **Engine Spec**: [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md) — authoritative definition of input/output JSON schemas, dimensions, and evaluation contracts.
+- **Realtime vs. Batch Mode**: Low-latency single-item inference (for feed re-ranking) vs. throughput-oriented batch inference (for multi-platform polling corpora).
+- **Calibration**: Post-hoc probability scaling (e.g., temperature scaling) verified by ECE and Brier score so confidence values are meaningful downstream.
+- **Legacy Pipeline (`main`)**: The original NUS CS5246 r/Singapore 10-stage pipeline (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`), retained on `main` and kept untouched until archived or replaced.
 
 ---
 
 ## 📂 Repository Map
 
-Folder-level map; the file-level module layout lives in [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md#module-layout).
+Active engine development is tracked in [TODO.md](TODO.md) and specified in [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md). Legacy CS5246 folders remain in the repository during the transition:
 
 ```text
 Latent/
-├── data_scrape/        # Reddit data collection (Arctic Shift archive + PRAW incremental)
-├── preprocessing/      # Pipeline Stages 1–5: cleaning, POS/NER, Singlish handling, normalisation
-├── modelling/          # Pipeline Stages 6–8: TF-IDF/BM25/SBERT, RoBERTa emotions, clustering
-├── search/             # Pipeline Stage 9: hybrid search & recommendations
-├── notebooks/          # Dual-environment (Local / Colab) stage notebooks + appendix benchmark
-├── utilities/          # Shared helpers (RedditPreprocessor) + hand-curated Singlish/slang dictionaries
-├── backend/            # Flask REST API (app.py); data/ and models/ are generated and gitignored
-├── frontend/           # React 19 SPA dashboard (Vite 8, Chakra UI 3, Recharts, Plotly)
-├── artifacts/          # Analytical plot generator, Streamlit explorer, saved plots
-├── scripts/            # Repository maintenance (notebook sanitizer & validator)
-├── docs/               # specs/, rules/, workflows/, tech/, agents/
-│   ├── agents/         # Portable agent pack: guardrails, failure log, Evals, workflows
-│   └── README.md       # docs/ classification, placement rules, and feature navigation
+├── docs/
+│   ├── specs/
+│   │   ├── sentiment-stance-engine-spec.md   # Authoritative engine schema & eval contract
+│   │   ├── pipeline-spec.md                  # Legacy CS5246 pipeline spec
+│   │   └── dashboard-spec.md                 # Legacy CS5246 dashboard spec
+│   ├── rules/                                # Pipeline & dashboard non-regression rules
+│   ├── workflows/                            # Legacy pipeline runbooks
+│   ├── tech/                                 # Tech stack notes
+│   ├── agents/                               # Portable agent guardrails, provenance, Evals
+│   └── README.md                             # docs/ classification and feature navigation
 │
-├── Makefile            # Root automation (make install / dev / backend / frontend / build / lint)
-├── requirements.txt    # Top-level pipeline Python dependencies
-├── LICENSE             # MIT License
-├── AGENTS.md           # Root agent instructions and repo-wide invariants
-├── HANDOFF.md          # Latest stopping point for agent handoff
-├── TODO.md             # Unfinished and long-term tasks
-├── REVIEW.md           # Completed work awaiting human review
-└── README.md           # Project entry point and everyday workflow (this file)
+├── data_scrape/, preprocessing/, modelling/,
+│   search/, backend/, frontend/, notebooks/,
+│   utilities/, artifacts/, scripts/          # Legacy CS5246 r/Singapore modules (frozen)
+│
+├── AGENTS.md                                 # Root agent instructions and invariants
+├── HANDOFF.md                                # Latest stopping point for agent handoff
+├── TODO.md                                   # Active Sentiment & Stance Engine roadmap
+├── REVIEW.md                                 # Completed work awaiting human review
+└── README.md                                 # Project entry point (this file)
 ```
-
-`intermediate_data/` (pipeline intermediates) is created locally and gitignored.
 
 ---
 
-## 🏃 Everyday workflow
+## 🏃 Everyday Workflow
 
-Latent analyzes posts through a 10-stage pipeline — data collection → text preprocessing (Stages 1–5) → modelling & retrieval (Stages 6–9) → analytics & visualization (Flask backend, React frontend, `artifacts/`). Architecture diagram: [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md).
-
-1. Run the pipeline via **modular Python scripts** or **dual-environment notebooks** ([docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md)).
-2. Place generated CSVs into `backend/data/` and fitted models into `backend/models/`.
-3. Start the dashboard (`make dev`) and verify the affected pages at http://localhost:5173.
-4. Regenerate plots in `artifacts/` if emotion outputs changed.
-
-### Common commands
-
-```bash
-make install    # Install backend (uv or pip) + frontend (npm) dependencies
-make dev        # Start backend and frontend concurrently
-make backend    # Start backend only (Flask on port 5000)
-make frontend   # Start frontend only (Vite on port 5173)
-make build      # Build frontend production bundle
-make lint       # Run frontend linter
-```
-
-For the full stage-by-stage commands, notebook setup, and artifact generation, see [docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md). Dashboard pages, API endpoints, and dataset columns: [docs/specs/dashboard-spec.md](docs/specs/dashboard-spec.md). Data sources and models: [docs/tech/tech-stack.md](docs/tech/tech-stack.md).
+1. Review [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md) and pick the next task from [TODO.md](TODO.md).
+2. Keep input/output schemas, calibration contracts, and unit tests aligned with the spec.
+3. Update `HANDOFF.md` and affected docs when milestones are reached.
 
 ---
 
-## 🗂️ Documentation ownership
+## 🗂️ Documentation Ownership
 
 This is the only full map of which file owns what; other files link here in one line instead of copying it. `docs/` internal classification lives in [docs/README.md](docs/README.md).
 
 - **Project and documentation entry points**
-  - `README.md`: Shared entry point (overview, quick start, terminology, repository map, everyday workflow, this map).
+  - `README.md`: Shared entry point (vision, dimensions, terminology, repository map, workflow, this map).
   - [docs/README.md](docs/README.md): `docs/` classification, placement rules, and feature-to-doc navigation.
-  - Folder READMEs: [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md), [notebooks/README.md](notebooks/README.md), [artifacts/README.md](artifacts/README.md) — local setup and usage for that folder; they link to `docs/` for contracts.
-
 - **Agent guidance and detailed docs**
   - [AGENTS.md](AGENTS.md): Agent essentials, repo-wide invariants, git conventions, and entry points.
-  - Subsystem contracts: [docs/rules/pipeline-rules.md](docs/rules/pipeline-rules.md) (Python + notebooks), [docs/rules/dashboard-rules.md](docs/rules/dashboard-rules.md) (backend + frontend).
+  - [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md): Authoritative schema, dimensions, deployment tiers, and evaluation contract.
+  - Legacy subsystem docs: [docs/rules/pipeline-rules.md](docs/rules/pipeline-rules.md), [docs/rules/dashboard-rules.md](docs/rules/dashboard-rules.md), [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md), [docs/specs/dashboard-spec.md](docs/specs/dashboard-spec.md), [docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md), [docs/tech/tech-stack.md](docs/tech/tech-stack.md).
   - [docs/agents/](docs/agents/): Portable agent pack (guardrails, provenance, Evals, workflows).
-  - [docs/specs/](docs/specs/): Pipeline architecture and module layout; dashboard API, frontend, and datasets.
-  - [docs/workflows/](docs/workflows/): Running the pipeline, notebooks, and artifacts.
-  - [docs/tech/](docs/tech/): Tech stack, models, and data sources.
-
 - **Work tracking**
   - [HANDOFF.md](HANDOFF.md): Latest stopping point.
-  - [TODO.md](TODO.md): Unfinished and long-term tasks (plus completed roadmap phases).
+  - [TODO.md](TODO.md): Active Sentiment & Stance Engine backlog (plus archived legacy phases).
   - [REVIEW.md](REVIEW.md): Completed work awaiting human review.
 
 ---
