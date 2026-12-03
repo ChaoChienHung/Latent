@@ -1,106 +1,71 @@
-# AGENTS.md — Latent Project Rules
+# AGENTS
 
-> Rules and conventions for AI agents (and human contributors) working on this project.
+Root instructions and **repo-wide non-regression invariants** for Latent (Python 3.11+ NLP pipeline + Flask 3 backend + React 19 / Vite 8 / Chakra UI 3 frontend). Latent is the self-refinement of the CS5246 Text Mining final project (NUS): an NLP pipeline for Reddit (r/Singapore) — scraping, preprocessing, clustering, sentiment analysis, search, and dashboard visualization. Shared terminology, repository map, everyday workflow, and the only full documentation-ownership map live in [README.md](README.md); `docs/` classification and feature-to-doc routes live in [docs/README.md](docs/README.md).
 
----
+## Commands
 
-## Project Context
+There is no automated test suite yet. Run the smallest relevant check first:
 
-- **Project name**: Latent
-- **Origin**: Self-refinement of the CS5246 Text Mining final project (NUS)
-- **Domain**: NLP pipeline for Reddit (r/Singapore) — scraping, preprocessing, clustering, sentiment analysis, search, and dashboard visualization
-- **Primary languages**: Python (pipeline + backend), JavaScript/JSX (React frontend)
+```bash
+python -m py_compile <module>.py   # Syntax-check a Python module
+python scripts/convert_notebooks.py  # Sanitize and validate notebooks (strip outputs, dual-env setup)
+make lint                          # Frontend ESLint (needs `make install-frontend` first)
+make build                         # Frontend production build
+```
 
----
+## Boundaries
 
-## General Rules
+### Always
 
-1. **Preserve existing comments and docstrings** — do not remove documentation that is unrelated to your changes.
-2. **Follow existing code style** — match the conventions already used in the file you're editing.
-3. **Do not commit intermediate data files** — CSVs, `.npz`, `.npy`, `.joblib` files are gitignored. Only code, configs, and dictionaries go in version control.
-4. **Do not modify `utilities/singlish_dictionary.json` or `utilities/slang_dictionary.csv`** without explicit approval — these are hand-curated linguistic resources.
+- Read `README.md` (Terminology, Repository Map, Documentation ownership) and `docs/README.md` before editing; check `HANDOFF.md` and `git status --short` when resuming work.
+- Read the matching subsystem rules before editing: [docs/rules/pipeline-rules.md](docs/rules/pipeline-rules.md) for Python modules and notebooks, [docs/rules/dashboard-rules.md](docs/rules/dashboard-rules.md) for `backend/` and `frontend/`.
+- **Preserve existing comments and docstrings** — do not remove documentation that is unrelated to your changes.
+- **Follow existing code style** — match the conventions already used in the file you're editing.
+- Keep documentation coherent as a whole: when editing any doc, read surrounding sections to prevent contradictions, duplication, or awkward local patches.
+- Review your diff and run the commands above before finishing; report what was verified and what was not.
+- Update `HANDOFF.md` when in-progress state changes or when no work remains (target <= 2,000 tokens, hard limit 6 KiB UTF-8); never copy the backlog from `TODO.md`.
 
----
+### Ask first
 
-## Python Conventions
+- Modifying `utilities/singlish_dictionary.json` or `utilities/slang_dictionary.csv` — these are hand-curated linguistic resources.
+- Installing new dependencies, deleting data, pushing, or deploying (unless already authorized by the task).
+- When a contract is ambiguous or a fix would cross subsystem boundaries into a large refactor: report verified facts and the smallest workable option, then ask for the missing decision.
 
-- **Python version**: 3.11+
-- **Formatting**: Use 4-space indentation, follow PEP 8
-- **Type hints**: Use type hints for function signatures (`def foo(x: str) -> int:`)
-- **Logging**: Use `logging` module, not `print()`, for operational output in scripts
-- **Imports**: Group by stdlib → third-party → local, separated by blank lines
-- **Data paths**: Use `pathlib.Path` over `os.path` where practical
-- **Docstrings**: Use triple-quoted docstrings for all public classes and functions
-- **Dependencies**: When adding a new dependency, add it to the root `requirements.txt` and to `backend/requirements.txt` if it's backend-specific
+### Never
 
----
+- Commit secrets, API keys, tokens, or credentials (e.g. Reddit/PRAW credentials, `.env`).
+- **Commit intermediate data files** — `*.csv` (except dictionaries), `*.npz`, `*.npy`, `*.joblib`, `node_modules/`, `__pycache__/` are gitignored. Only code, configs, and dictionaries go in version control.
+- Hand-edit generated data in `backend/data/`, `backend/models/`, or `intermediate_data/`; regenerate it through [docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md).
+- Commit notebooks with cell outputs.
+- Treat unassigned items in `TODO.md` or `REVIEW.md` as active work to resume.
 
-## Notebook Conventions
+## Documentation & Skills
 
-- **Unified notebooks**: All notebooks reside directly in `notebooks/` with dual-environment auto-detection (local Jupyter & Google Colab)
-- **Strip outputs before committing** — notebooks should not contain cell outputs in git
-- **Each notebook must include**: (1) Open in Colab badge, (2) unified setup cell with auto-detect (`IN_COLAB = 'google.colab' in sys.modules`)
-- **Use `scripts/convert_notebooks.py`** to sanitize and validate notebooks
+`docs/` contains:
 
----
+- Specs (`specs/`): pipeline architecture and module layout, dashboard API/frontend/datasets
+- Must-follow conventions (`rules/`): pipeline (Python + notebooks) and dashboard (backend + frontend)
+- Step-by-step procedures (`workflows/`): running the pipeline and artifacts
+- Implementation notes (`tech/`): tech stack and models; and the portable agent pack (`agents/`)
 
-## Frontend Conventions (Dashboard)
+Use [docs/README.md](docs/README.md) to find the relevant documents before editing. This repo has no `skills/` folder.
 
-- **Framework**: React 19 + Vite 8 + Chakra UI 3
-- **Directory**: `frontend/`
-- **Styling**: Use Chakra UI components and theme tokens — avoid inline CSS where possible
-- **Data layer**: All data flows through `DataProvider` context (`src/data/api.jsx`) — pages consume via `useData()` hook
-- **API proxy**: Frontend proxies `/api/*` to Flask on port 5000 via Vite config
-- **Charting**: Use Recharts for standard charts, Plotly for interactive/complex plots
+## Repo-wide non-regression invariants
 
----
+- **Pipeline stage contracts**: each stage's output format must match what downstream stages expect; the dashboard expects specific CSV column names — check `backend/app.py` (summarized in [docs/specs/dashboard-spec.md](docs/specs/dashboard-spec.md#datasets)).
+- **Pre-computed backend**: `backend/app.py` is the single backend entry point; all CSV/model loading and computation happen at startup, endpoints return pre-computed data. Update `CLUSTER_LABELS` when re-clustering produces different groupings.
+- **Single frontend data layer**: all data flows through `DataProvider` (`frontend/src/data/api.jsx`) and the `useData()` hook; `/api/*` is proxied to Flask on port 5000.
+- **Dual-environment notebooks**: every notebook in `notebooks/` keeps the Open in Colab badge and the `IN_COLAB` auto-detect setup cell, and is committed without outputs.
+- **Dependencies in sync**: a new dependency goes into the root `requirements.txt`, and into `backend/requirements.txt` if backend-specific.
 
-## Backend Conventions (Flask API)
-
-- **Directory**: `backend/`
-- **Single entry point**: `backend/app.py` — all computation happens at startup, endpoints return pre-computed data
-- **New endpoints**: Follow the pattern `@app.route('/api/<resource>')` and add to the `/api/all` response if needed
-- **Data loading**: All CSV/model loading happens at module level (startup), not per-request
-- **CLUSTER_LABELS dict**: Update this when re-clustering produces different groupings
-
----
-
-## Git Conventions
+## Git conventions
 
 - **Commit messages**: Use conventional commits format: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`
 - **Branch naming**: `feature/<name>`, `fix/<name>`, `docs/<name>`
-- **Never commit**: `.env`, `*.csv` (except dictionaries), `*.joblib`, `*.npy`, `*.npz`, `node_modules/`, `__pycache__/`
 
----
+## Engineering discipline & tracking
 
-## File Organization
-
-| Directory | Purpose | Editable? |
-|---|---|---|
-| `data_scrape/` | Scraping scripts | ✅ Yes |
-| `preprocessing/` | Data cleaning & text normalisation modules | ✅ Yes |
-| `modelling/` | Machine learning & NLP models (TF-IDF, SBERT, RoBERTa, clustering) | ✅ Yes |
-| `search/` | Hybrid document retrieval & recommendation systems | ✅ Yes |
-| `notebooks/` | Dual-environment pipeline notebooks | ✅ Yes (strip outputs) |
-| `utilities/` | Shared helpers + dictionaries | ⚠️ Careful — core pipeline depends on this |
-| `backend/` | Flask API backend | ✅ Yes |
-| `backend/data/` | Runtime data (gitignored) | ❌ Generated by pipeline |
-| `backend/models/` | Trained models (gitignored) | ❌ Generated by pipeline |
-| `frontend/` | React 19 SPA dashboard | ✅ Yes |
-| `artifacts/` | Generated plots & exploratory tools | ✅ Yes |
-| `intermediate_data/` | Pipeline intermediates (gitignored) | ❌ Generated by pipeline |
-| `tech/` | Tech documentation | ✅ Yes |
-| `scripts/` | Repository maintenance scripts | ✅ Yes |
-
----
-
-## Testing & Validation
-
-- Before modifying pipeline stages, verify the output format matches what downstream stages expect
-- The dashboard expects specific CSV column names — check `backend/app.py` for required columns
-- Use `make lint` from root or in `frontend/` to check frontend code quality
-- Use `python -m py_compile` to syntax-check Python modules
-
----
+- **Turn repeated mistakes into executable constraints**: reproduce recurring bugs or review findings and add a targeted automated check (e.g. unit tests for `utilities/pp_class.py` and `preprocessing/`, tracked in `TODO.md`). Reserve prose rules for judgments that cannot be checked reliably.
+- **Documentation ownership**: [README.md](README.md) (Documentation ownership) is the only full map of which file owns what; elsewhere, link to it in one line. Update `docs/README.md` when routing changes and the `README.md` Repository Map only when a folder's responsibility changes.
 
 *This file is meant to evolve. Add rules as new patterns emerge.*

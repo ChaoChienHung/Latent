@@ -1,6 +1,6 @@
 # Tech Stack — Latent
 
-Comprehensive record of all technologies, libraries, and tools used across the project.
+Comprehensive record of all technologies, libraries, and tools used across the project (formerly `tech/STACK.md`).
 
 ---
 
@@ -68,11 +68,13 @@ Comprehensive record of all technologies, libraries, and tools used across the p
 
 ## Data Sources
 
-| Source | Type | Description |
-|---|---|---|
-| [r/Singapore](https://www.reddit.com/r/singapore/) | Reddit subreddit | Primary data source — posts and comments |
-| [Arctic Shift](https://arctic-shift.photon-reddit.com/) | Archive API | Historical Reddit data (posts + comments by year) |
-| Reddit API (via PRAW) | Live API | Incremental data scraping for recent posts |
+| Source | Type | Script | Description |
+|---|---|---|---|
+| [r/Singapore](https://www.reddit.com/r/singapore/) | Reddit subreddit | — | Primary data source — posts and comments |
+| [Arctic Shift](https://arctic-shift.photon-reddit.com/) | Archive API | `data_scrape/scrape.py` | Historical Reddit archive — bulk monthly extraction (posts + comments by year) without rate limits |
+| [Reddit API (PRAW)](https://praw.readthedocs.io/) | Live API | `data_scrape/scrape_incremental.py` | Official live Reddit API — cron-friendly incremental post collector |
+
+> **Data Storage**: Processed CSV files and fitted model binaries are gitignored. Place generated data into `backend/data/` and `backend/models/` to power the dashboard.
 
 ---
 

@@ -48,130 +48,7 @@ Latent analyzes **posts and comments from r/Singapore** to surface public opinio
 
 ---
 
-## 🏗️ Architecture & Workflow
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        DATA COLLECTION                                 │
-│  Arctic Shift API (historical archive) ──→ data_scrape/scrape.py       │
-│  Reddit API / PRAW (live incremental) ──→ data_scrape/scrape_incremental.py
-└───────────────────────────────┬────────────────────────────────────────┘
-                                ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                     TEXT PREPROCESSING PIPELINE                        │
-│  Stage 1: preprocessing/data_cleaning.py (URLs, bots, dedup)           │
-│  Stage 2: preprocessing/pos_ner_tagging.py (spaCy POS/NER)             │
-│  Stage 3: preprocessing/singlish_normalisation.py (particle regex)     │
-│  Stage 4: preprocessing/singlish_to_english.py (lexicon mapping)       │
-│  Stage 5: preprocessing/common_normalisation.py (slang, lemmatization) │
-└───────────────────────────────┬────────────────────────────────────────┘
-                                ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                     MODELLING & RETRIEVAL                              │
-│  Stage 6: modelling/vector_space_model.py (TF-IDF, BM25, SBERT, Index) │
-│  Stage 7: modelling/sentiment_analysis.py (RoBERTa 7-class emotions)   │
-│  Stage 8: modelling/clustering.py (SVD, K-Means, t-SNE, keywords)      │
-│  Stage 9: search/document_search.py (Hybrid Search + Recommendations)  │
-└───────────────────────────────┬────────────────────────────────────────┘
-                                ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                      ANALYTICS & VISUALIZATION                         │
-│  Backend: backend/app.py (Flask REST API serving data & models)        │
-│  Frontend: frontend/ (React 19 SPA + Chakra UI 3 + Recharts/Plotly)    │
-│  Artifacts: artifacts/ (Analytical plots & Streamlit explorer)         │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 📂 Repository Structure Map
-
-```
-Latent/
-│
-├── README.md                                 # Project overview & documentation (this file)
-├── AGENTS.md                                 # Contributor rules & AI conventions
-├── TODO.md                                   # Project development roadmap & task tracking
-├── LICENSE                                   # MIT License
-├── Makefile                                  # Root automation (make install / dev / build)
-├── requirements.txt                          # Top-level pipeline Python dependencies
-├── .gitignore                                # Excludes large datasets, models, caches
-│
-├── data_scrape/                              # Reddit data collection
-│   ├── scrape.py                             #   Historical archive scraper (Arctic Shift API)
-│   └── scrape_incremental.py                 #   Incremental live scraper (PRAW / Reddit API)
-│
-├── preprocessing/                            # Python data preprocessing pipeline (Stages 1–5)
-│   ├── __init__.py                           #   Exports cleaning & normalizer classes
-│   ├── data_cleaning.py                      #   Stage 1: deduplication, schema, bot removal
-│   ├── pos_ner_tagging.py                    #   Stage 2: spaCy POS & NER extractors
-│   ├── singlish_normalisation.py             #   Stage 3: Singlish particle normalization
-│   ├── singlish_to_english.py                #   Stage 4: Dictionary translation to standard English
-│   └── common_normalisation.py               #   Stage 5: Slang expansion, emojis, lemmatization
-│
-├── modelling/                                # Machine learning & NLP models (Stages 6–8)
-│   ├── __init__.py                           #   Exports model builders & clusterers
-│   ├── vector_space_model.py                 #   Stage 6: TF-IDF, BM25, SBERT, inverted index
-│   ├── sentiment_analysis.py                 #   Stage 7: RoBERTa emotion classification
-│   ├── clustering.py                         #   Stage 8: SVD, K-Means clustering, t-SNE
-│   └── emotion_inference.py                  #   Standalone RoBERTa batch CLI inference
-│
-├── search/                                   # Document retrieval & recommendations (Stage 9)
-│   ├── __init__.py                           #   Exports CentroidTreeSearch & SearchEngine
-│   └── document_search.py                    #   Stage 9: Hybrid multi-metric search & recs
-│
-├── notebooks/                                # Dual-environment Jupyter notebooks (Local / Colab)
-│   ├── README.md                             #   Notebook guide & instructions
-│   ├── Stage_0_Introduction.ipynb            #   Stage 0: Pipeline architecture & overview
-│   ├── Stage_1_Data_Collection.ipynb         #   Stage 1: Data cleaning & preprocessing
-│   ├── Stage_2_POS_NER_Tagging.ipynb         #   Stage 2: POS & NER tagging
-│   ├── Stage_3_Singlish_Normalisation.ipynb  #   Stage 3: Singlish normalization
-│   ├── Stage_4_Singlish_to_English.ipynb     #   Stage 4: Singlish → English conversion
-│   ├── Stage_5_Text_Normalisation.ipynb      #   Stage 5: Slang, emojis, lemmatization
-│   ├── Stage_6_Vector_Space_Model.ipynb      #   Stage 6: TF-IDF, BM25, SBERT, inverted index
-│   ├── Stage_7_Sentiment_Analysis.ipynb      #   Stage 7: Emotion classification
-│   ├── Stage_8_Clustering.ipynb              #   Stage 8: Topic clustering & t-SNE
-│   ├── Stage_9_Document_Search.ipynb         #   Stage 9: Search & recommendation engine
-│   └── Appendix_1_Sentiment_Benchmark.ipynb  #   Appendix: Zero-shot & benchmark evaluation
-│
-├── backend/                                  # Flask REST API server
-│   ├── app.py                                #   API endpoints & pre-computed analytics
-│   ├── pyproject.toml                        #   Python project metadata (uv)
-│   ├── requirements.txt                      #   Backend Python dependencies
-│   ├── Makefile                              #   Backend-specific commands
-│   ├── documentation.md                      #   Full API specification (20 endpoints)
-│   ├── data/                                 #   Runtime CSV datasets (gitignored)
-│   └── models/                               #   Fitted ML models (.joblib) (gitignored)
-│
-├── frontend/                                 # React 19 SPA dashboard
-│   ├── index.html                            #   HTML entry point
-│   ├── package.json                          #   NPM dependencies (Chakra UI, Recharts, Plotly)
-│   ├── vite.config.js                        #   Vite config (API proxy to :5000)
-│   ├── public/                               #   Static assets (favicon)
-│   └── src/                                  #   Components, pages, context, and styles
-│
-├── artifacts/                                # Output generation & exploratory tools
-│   ├── README.md                             #   Artifacts guide
-│   ├── emotion_dashboard.py                  #   Streamlit interactive emotion explorer
-│   ├── plot_emotion_summary.py               #   Publication-ready chart generator
-│   └── emotion_plots/                        #   Saved plot figures (.gitkeep)
-│
-├── utilities/                                # Shared lingual dictionaries & helpers
-│   ├── pp_class.py                           #   RedditPreprocessor class
-│   ├── singlish_dictionary.json              #   Singlish → English dictionary
-│   ├── singlish_regex_to_text.txt            #   Regex normalization patterns
-│   └── slang_dictionary.csv                  #   Internet slang & abbreviations
-│
-├── scripts/                                  # Repository maintenance
-│   └── convert_notebooks.py                  #   Notebook sanitizer & dual-setup validator
-│
-└── tech/                                     # Architecture documentation
-    └── STACK.md                              #   Detailed tech stack reference (30+ tools)
-```
-
----
-
-## 🚀 Getting Started
+## 🚀 Quick start
 
 ### Prerequisites
 
@@ -179,7 +56,7 @@ Latent/
 - **Node.js 18+** and **npm**
 - **uv** (optional, recommended for fast Python package resolution)
 
-### Quick Start (Full-Stack Dev Server)
+### Full-stack dev server
 
 ```bash
 # 1. Clone repository
@@ -193,112 +70,104 @@ make install
 make dev
 ```
 
-Visit **http://localhost:5173** to view the interactive dashboard.
+Visit **http://localhost:5173** to view the interactive dashboard. The dashboard needs generated data in `backend/data/` and `backend/models/` (gitignored) — produce them with the [pipeline workflow](docs/workflows/pipeline-workflow.md).
 
 ---
 
-## 🏃 Running the Pipeline
+## 📚 Terminology
 
-You can run the NLP pipeline either via **Python scripts** or via **Jupyter notebooks**.
+Shared vocabulary for humans and agents (exact schemas live in `docs/specs/`):
 
-### Method 1: Modular Python Scripts
+- **Stage (0–9)**: One step of the NLP pipeline, from scraping/cleaning (1) to document search (9). Each stage has a Python module and a matching notebook `notebooks/Stage_<n>_*.ipynb`; Stage 0 is the introduction notebook. Mapping: [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md).
+- **Singlish normalisation**: Stages 3–4 — regex particle normalization, then dictionary-based translation to standard English using the hand-curated `utilities/` dictionaries.
+- **PostVault**: The main processed post dataset (`backend/data/PostVault.csv`) that powers the dashboard; the emotion CSV extends it with RoBERTa predictions.
+- **Topic cluster**: A TF-IDF + K-Means group of posts (`tfidf_cluster` column), mapped to a human-readable label by `CLUSTER_LABELS` in `backend/app.py`.
+- **Emotion classes**: The 7 RoBERTa labels — `anger`, `disgust`, `fear`, `joy`, `neutral`, `sadness`, `surprise`.
+- **Hybrid search**: Ranking documents with TF-IDF cosine, BM25Okapi, and Sentence-BERT scores; Centroid Tree search is a hierarchical k-means centroid tree for approximate nearest-neighbour lookup (`search/document_search.py`).
+- **Dual-environment notebook**: A notebook whose setup cell auto-detects local Jupyter vs Google Colab (`IN_COLAB`).
+- **Artifacts**: Generated plots and exploratory tools in `artifacts/` (not to be confused with gitignored data/model files).
 
-Run the pipeline stages sequentially from the repository root:
+---
 
-```bash
-# 1. Scrape raw data
-python data_scrape/scrape.py --subreddit singapore --year 2025
+## 📂 Repository Map
 
-# 2. Clean raw posts and comments
-python -m preprocessing.data_cleaning --input-dir data_scrape/data --output-dir intermediate_data
+Folder-level map; the file-level module layout lives in [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md#module-layout).
 
-# 3. POS & NER tagging
-python -m preprocessing.pos_ner_tagging --input intermediate_data/cleaned_posts.csv --output intermediate_data/pos_posts.csv --pos --ner
-
-# 4. Singlish normalization
-python -m preprocessing.singlish_normalisation --input intermediate_data/cleaned_posts.csv --output intermediate_data/singlish_norm_posts.csv
-
-# 5. Singlish to English translation
-python -m preprocessing.singlish_to_english --input intermediate_data/singlish_norm_posts.csv --output intermediate_data/translated_posts.csv
-
-# 6. Common text normalization & lemmatization
-python -m preprocessing.common_normalisation --input intermediate_data/translated_posts.csv --output intermediate_data/fully_normalized_posts.csv
-
-# 7. Build Vector Space Models (TF-IDF, BM25, SBERT)
-python -m modelling.vector_space_model --posts intermediate_data/fully_normalized_posts.csv --output-dir data/ --with-sbert
-
-# 8. Emotion Classification
-python -m modelling.sentiment_analysis --input data/PostVault.csv --output intermediate_data/posts_with_emotions.csv
-
-# 9. Topic Clustering
-python -m modelling.clustering --matrix data/vector_database/tfidf_fulltext.npz --k 7 --output-labels intermediate_data/cluster_labels.npy
-
-# 10. Document Search & Recommendation
-python -m search.document_search --query "cost of living in Singapore"
+```text
+Latent/
+├── data_scrape/        # Reddit data collection (Arctic Shift archive + PRAW incremental)
+├── preprocessing/      # Pipeline Stages 1–5: cleaning, POS/NER, Singlish handling, normalisation
+├── modelling/          # Pipeline Stages 6–8: TF-IDF/BM25/SBERT, RoBERTa emotions, clustering
+├── search/             # Pipeline Stage 9: hybrid search & recommendations
+├── notebooks/          # Dual-environment (Local / Colab) stage notebooks + appendix benchmark
+├── utilities/          # Shared helpers (RedditPreprocessor) + hand-curated Singlish/slang dictionaries
+├── backend/            # Flask REST API (app.py); data/ and models/ are generated and gitignored
+├── frontend/           # React 19 SPA dashboard (Vite 8, Chakra UI 3, Recharts, Plotly)
+├── artifacts/          # Analytical plot generator, Streamlit explorer, saved plots
+├── scripts/            # Repository maintenance (notebook sanitizer & validator)
+├── docs/               # specs/, rules/, workflows/, tech/, agents/
+│   ├── agents/         # Portable agent pack: guardrails, failure log, Evals, workflows
+│   └── README.md       # docs/ classification, placement rules, and feature navigation
+│
+├── Makefile            # Root automation (make install / dev / backend / frontend / build / lint)
+├── requirements.txt    # Top-level pipeline Python dependencies
+├── LICENSE             # MIT License
+├── AGENTS.md           # Root agent instructions and repo-wide invariants
+├── HANDOFF.md          # Latest stopping point for agent handoff
+├── TODO.md             # Unfinished and long-term tasks
+├── REVIEW.md           # Completed work awaiting human review
+└── README.md           # Project entry point and everyday workflow (this file)
 ```
 
-### Method 2: Dual-Environment Notebooks
-
-All notebooks in [`notebooks/`](notebooks/) run seamlessly on both your **local machine** and **Google Colab**:
-
-- **Local Machine**: Run `jupyter notebook notebooks/` — the environment detector configures local file paths automatically.
-- **Google Colab**: Click the **"Open In Colab"** badge at the top of any notebook. The startup cell automatically mounts Google Drive, pulls the latest code, and installs all dependencies on a free GPU runtime.
+`intermediate_data/` (pipeline intermediates) is created locally and gitignored.
 
 ---
 
-## 📊 Analytics Dashboard
+## 🏃 Everyday workflow
 
-The full-stack dashboard provides interactive visual exploration of Reddit sentiment, topics, and search:
+Latent analyzes posts through a 10-stage pipeline — data collection → text preprocessing (Stages 1–5) → modelling & retrieval (Stages 6–9) → analytics & visualization (Flask backend, React frontend, `artifacts/`). Architecture diagram: [docs/specs/pipeline-spec.md](docs/specs/pipeline-spec.md).
+
+1. Run the pipeline via **modular Python scripts** or **dual-environment notebooks** ([docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md)).
+2. Place generated CSVs into `backend/data/` and fitted models into `backend/models/`.
+3. Start the dashboard (`make dev`) and verify the affected pages at http://localhost:5173.
+4. Regenerate plots in `artifacts/` if emotion outputs changed.
+
+### Common commands
 
 ```bash
-# Start backend only (Flask on port 5000)
-make backend
-
-# Start frontend only (Vite on port 5173)
-make frontend
-
-# Build frontend production bundle
-make build
+make install    # Install backend (uv or pip) + frontend (npm) dependencies
+make dev        # Start backend and frontend concurrently
+make backend    # Start backend only (Flask on port 5000)
+make frontend   # Start frontend only (Vite on port 5173)
+make build      # Build frontend production bundle
+make lint       # Run frontend linter
 ```
 
-### Dashboard Pages
-
-| Page | Features |
-|---|---|
-| **Topic Overview** | KPI cards, topic volume breakdown, interactive `d3-cloud` word clouds, engagement scatter plots |
-| **Topic Deep Dive** | Deep dive into specific topic clusters with keyword weights, representative posts, and sentiment breakdown |
-| **Timeline** | Temporal trends showing topic volume and conversation shifts across months |
-| **Emotion Analysis** | 7-class emotion radar profiles, time-of-day/day-of-week dynamics, flair distributions |
-| **Document Search** | Real-time hybrid search comparing TF-IDF, BM25, and SBERT relevance scores |
-| **Recommendations** | Content-based recommendation of related posts and discussions |
-| **Method Comparison** | In-depth algorithmic comparison between probabilistic and vector space retrieval |
+For the full stage-by-stage commands, notebook setup, and artifact generation, see [docs/workflows/pipeline-workflow.md](docs/workflows/pipeline-workflow.md). Dashboard pages, API endpoints, and dataset columns: [docs/specs/dashboard-spec.md](docs/specs/dashboard-spec.md). Data sources and models: [docs/tech/tech-stack.md](docs/tech/tech-stack.md).
 
 ---
 
-## 🎨 Artifacts & Exploratory Analysis
+## 🗂️ Documentation ownership
 
-The `artifacts/` folder hosts generated analysis outputs and exploratory tools:
+This is the only full map of which file owns what; other files link here in one line instead of copying it. `docs/` internal classification lives in [docs/README.md](docs/README.md).
 
-```bash
-# Generate analytical plots
-python artifacts/plot_emotion_summary.py \
-  --input backend/data/stopword_lemmatized_posts_0_labels_w_emot.csv \
-  --output-dir artifacts/emotion_plots
+- **Project and documentation entry points**
+  - `README.md`: Shared entry point (overview, quick start, terminology, repository map, everyday workflow, this map).
+  - [docs/README.md](docs/README.md): `docs/` classification, placement rules, and feature-to-doc navigation.
+  - Folder READMEs: [backend/README.md](backend/README.md), [frontend/README.md](frontend/README.md), [notebooks/README.md](notebooks/README.md), [artifacts/README.md](artifacts/README.md) — local setup and usage for that folder; they link to `docs/` for contracts.
 
-# Launch interactive Streamlit explorer
-streamlit run artifacts/emotion_dashboard.py
-```
+- **Agent guidance and detailed docs**
+  - [AGENTS.md](AGENTS.md): Agent essentials, repo-wide invariants, git conventions, and entry points.
+  - Subsystem contracts: [docs/rules/pipeline-rules.md](docs/rules/pipeline-rules.md) (Python + notebooks), [docs/rules/dashboard-rules.md](docs/rules/dashboard-rules.md) (backend + frontend).
+  - [docs/agents/](docs/agents/): Portable agent pack (guardrails, provenance, Evals, workflows).
+  - [docs/specs/](docs/specs/): Pipeline architecture and module layout; dashboard API, frontend, and datasets.
+  - [docs/workflows/](docs/workflows/): Running the pipeline, notebooks, and artifacts.
+  - [docs/tech/](docs/tech/): Tech stack, models, and data sources.
 
----
-
-## 📡 Data Sources & Acquisition
-
-| Source | Script | Description |
-|---|---|---|
-| [Arctic Shift API](https://arctic-shift.photon-reddit.com/) | `data_scrape/scrape.py` | Historical Reddit archive — bulk monthly extraction without rate limits |
-| [Reddit API (PRAW)](https://praw.readthedocs.io/) | `data_scrape/scrape_incremental.py` | Official live Reddit API — cron-friendly incremental post collector |
-
-> **Data Storage**: Processed CSV files and fitted model binaries are gitignored. Place generated data into `backend/data/` and `backend/models/` to power the dashboard.
+- **Work tracking**
+  - [HANDOFF.md](HANDOFF.md): Latest stopping point.
+  - [TODO.md](TODO.md): Unfinished and long-term tasks (plus completed roadmap phases).
+  - [REVIEW.md](REVIEW.md): Completed work awaiting human review.
 
 ---
 

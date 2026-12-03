@@ -1,0 +1,8 @@
+# REVIEW
+
+## Awaiting review
+
+- [ ] Adopt the portable documentation paradigm
+  - **Delivered:** Rewrote root `README.md` (template sections, folder-level Repository Map, Terminology, Documentation ownership) and `AGENTS.md` (commands, boundaries, invariants; conventions moved to `docs/rules/`). Added `HANDOFF.md`, `REVIEW.md`, `docs/README.md`, and the `docs/agents/` pack; restructured `TODO.md` (open items classified, completed phases kept under Completed). Moved `backend/documentation.md` → `docs/specs/dashboard-spec.md` and `tech/STACK.md` → `docs/tech/tech-stack.md`. Extracted the architecture diagram and file-level tree into `docs/specs/pipeline-spec.md`, the pipeline/notebook/artifact commands into `docs/workflows/pipeline-workflow.md`, and the Python/notebook and frontend/backend conventions into `docs/rules/pipeline-rules.md` and `docs/rules/dashboard-rules.md`.
+  - **Evidence:** relative-link check over all Markdown files (0 broken); `python -m py_compile` over all tracked Python modules. `make lint` not run (frontend dependencies not installed; no frontend code changed).
+  - **Review focus:** Factual corrections made while moving: the dashboard spec now says 19 endpoints (was 20), uses `backend/` / `frontend/` paths (was `dashboard/`), and lists the `/recommendations` route and page; `backend/README.md`'s endpoint list (which named non-existent `/api/overview`, `/api/emotion/summary`, `/api/recommendations/<post_id>`) was replaced with the real ones; `file:///` links in `notebooks/README.md` and `artifacts/README.md` were made relative. Open question on the cluster count is in `TODO.md`.

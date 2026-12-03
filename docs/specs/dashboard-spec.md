@@ -1,6 +1,6 @@
-# SG Sentiment Dashboard — Documentation
+# Dashboard Spec — Backend API & Frontend
 
-A full-stack web application for analyzing sentiment, topics, and engagement patterns in Reddit posts from r/Singapore. The dataset contains ~6000+ posts processed through machine learning pipelines (TF-IDF clustering, BM25/TF-IDF search, emotion classification).
+Exact contract for the Latent analytics dashboard (formerly `backend/documentation.md`, titled "SG Sentiment Dashboard — Documentation"). A full-stack web application for analyzing sentiment, topics, and engagement patterns in Reddit posts from r/Singapore. The dataset contains ~6000+ posts processed through machine learning pipelines (TF-IDF clustering, BM25/TF-IDF search, emotion classification).
 
 ---
 
@@ -22,7 +22,7 @@ PostVault.csv + Emotion CSV
   app.py (Flask)
   - Loads data and pre-trained models on startup
   - Computes all aggregations at startup (no per-request processing)
-  - Exposes 20 REST endpoints
+  - Exposes 19 REST endpoints (see API Endpoints)
         ↓
   /api/all (bulk fetch on load)
         ↓
@@ -45,8 +45,8 @@ make dev        # Run both backend (port 5000) and frontend (port 5173) concurre
 Individual commands:
 
 ```bash
-make backend    # uv run python app.py        → http://127.0.0.1:5000
-make frontend   # cd dashboard && npm run dev  → http://localhost:5173
+make backend    # cd backend && uv run python app.py  → http://127.0.0.1:5000
+make frontend   # cd frontend && npm run dev          → http://localhost:5173
 make build      # Production frontend build
 make lint       # ESLint on frontend
 ```
@@ -72,7 +72,7 @@ The Vite dev server proxies all `/api/*` requests to `http://127.0.0.1:5000`, so
 
 ### Entry Point
 
-`app.py` (892 lines) is the sole backend file. On startup it:
+`backend/app.py` (~895 lines) is the sole backend file. Paths below (`data/`, `models/`) are relative to `backend/`. On startup it:
 
 1. Loads `data/PostVault.csv` into a Pandas DataFrame
 2. Loads `data/stopword_lemmatized_posts_0_labels_w_emot.csv` for emotion data
@@ -141,7 +141,7 @@ Both methods return up to `k` results (default 20, max 50) with title, text prev
 ### Models Directory
 
 ```
-models/
+backend/models/
 ├── bm25_fulltext_model.joblib    # BM25 index over lemmatized full text
 ├── bm25_titles_model.joblib      # BM25 index over lemmatized titles
 └── tfidf_posts_vectorizer.joblib # Fitted TF-IDF vectorizer (sklearn)
@@ -169,7 +169,7 @@ models/
 ### Directory Structure
 
 ```
-dashboard/src/
+frontend/src/
 ├── App.jsx             # Route definitions
 ├── main.jsx            # React entry point
 ├── theme.js            # Chakra UI theme (colors, typography)
@@ -189,7 +189,8 @@ dashboard/src/
     ├── DocumentSearch.jsx    # BM25 / TF-IDF search interface
     ├── DataInsights.jsx      # Activity heatmap, score distribution
     ├── BM25DeepDive.jsx      # BM25 algorithm explanation
-    └── MethodComparison.jsx  # BM25 vs TF-IDF comparison
+    ├── MethodComparison.jsx  # BM25 vs TF-IDF comparison
+    └── Recommendations.jsx   # Content-based related-post recommendations (not yet documented below)
 ```
 
 ### Routing
@@ -200,6 +201,7 @@ dashboard/src/
 /timeline           → Timeline
 /emotions           → EmotionAnalysis
 /search             → DocumentSearch
+/recommendations    → Recommendations
 ```
 
 All routes are wrapped in `<Layout>`, which renders the Navbar and a responsive container.
@@ -217,6 +219,18 @@ All routes are wrapped in `<Layout>`, which renders the Navbar and a responsive 
 The `DocumentSearch` page is the only page that makes additional API calls at runtime (one per search query to `/api/search`).
 
 ### Pages
+
+Overview (moved from the root README):
+
+| Page | Features |
+|---|---|
+| **Topic Overview** | KPI cards, topic volume breakdown, interactive `d3-cloud` word clouds, engagement scatter plots |
+| **Topic Deep Dive** | Deep dive into specific topic clusters with keyword weights, representative posts, and sentiment breakdown |
+| **Timeline** | Temporal trends showing topic volume and conversation shifts across months |
+| **Emotion Analysis** | 7-class emotion radar profiles, time-of-day/day-of-week dynamics, flair distributions |
+| **Document Search** | Real-time hybrid search comparing TF-IDF, BM25, and SBERT relevance scores |
+| **Recommendations** | Content-based recommendation of related posts and discussions |
+| **Method Comparison** | In-depth algorithmic comparison between probabilistic and vector space retrieval |
 
 #### TopicOverview
 Entry point dashboard. Shows global KPIs (total posts, cluster count, viral posts, avg comments), a topic distribution pie chart, a ranked bar chart, an interactive word cloud, and an engagement scatter plot of score vs comments colored by cluster. Each topic has a card linking to its deep-dive page.
@@ -251,7 +265,7 @@ Informational pages explaining the BM25 algorithm and comparing it against TF-ID
 
 ## Datasets
 
-### `data/PostVault.csv`
+### `backend/data/PostVault.csv`
 
 Main dataset (~6000 rows). Key columns:
 
@@ -271,7 +285,7 @@ Main dataset (~6000 rows). Key columns:
 
 Multiple text preprocessing variants are stored per post: `cleaned_*`, `singlish_normalized_*`, `english_converted_*`, `expanded_*`, `demojized_*`, `spellchecked_*`, `lemmatized_*`.
 
-### `data/stopword_lemmatized_posts_0_labels_w_emot.csv`
+### `backend/data/stopword_lemmatized_posts_0_labels_w_emot.csv`
 
 Extends PostVault with emotion predictions:
 

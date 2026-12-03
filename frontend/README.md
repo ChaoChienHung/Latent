@@ -41,3 +41,5 @@ npm run lint
 - **Document Search**: Hybrid search engine querying TF-IDF, BM25, and dense embeddings.
 - **Recommendations**: Content-based post and comment recommendation system.
 - **Method Comparison**: Comparative analysis across retrieval methods (TF-IDF vs BM25 vs SBERT).
+
+Full page, route, and data-layer reference: [`docs/specs/dashboard-spec.md`](../docs/specs/dashboard-spec.md#frontend). Frontend conventions: [`docs/rules/dashboard-rules.md`](../docs/rules/dashboard-rules.md).
