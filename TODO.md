@@ -1,6 +1,6 @@
 # TODO
 
-> **Latent**: Multi-Dimensional Sentiment & Stance Engine (`feature/sentiment-stance-engine`).
+> **Latent**: Multi-Dimensional Sentiment & Stance Engine.
 > Authoritative schemas, dimensions, and evaluation contracts live in [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md).
 
 ## Task rules
@@ -40,14 +40,14 @@
   - **Acceptance:** Baseline evaluation report checked into the repo with reproducible commands, meeting target latency (`<= 50 ms` encoder tier) and schema compliance (100%).
 
 - [ ] P2 — Archive or clean up legacy CS5246 r/Singapore folders (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`)
-  - **Decision needed:** Now that `main` preserves the CS5246 snapshot and `SingaRoar` hosts the live r/Singapore dashboard, decide whether to remove legacy folders on `feature/sentiment-stance-engine` before merging to `main` or move them under an archive directory.
+  - **Decision needed:** Now that Git history (`cff7ab1`) preserves the CS5246 snapshot and `SingaRoar` hosts the live r/Singapore dashboard, decide whether to remove legacy folders on `main` or move them under an archive directory.
   - **Acceptance:** Clean repository map and updated `README.md` / `docs/README.md` once decided.
 
 ---
 
-## Legacy Archived (CS5246 v1 Snapshot on `main`)
+## Legacy Archived (CS5246 v1 Snapshot in Git History `cff7ab1`)
 
-_Completed phases from the original r/Singapore NLP pipeline refactor (preserved on `main`; live r/Singapore dashboard maintained in `SingaRoar`):_
+_Completed phases from the original r/Singapore NLP pipeline refactor (preserved in Git history; live r/Singapore dashboard maintained in `SingaRoar`):_
 
 - [x] Phase 1: Repository Restructuring & NUS CS5246 Attribution (Hawayo, Cindy Chin, Wkkuu)
 - [x] Phase 2: Modular Python Pipeline (`preprocessing/`, `modelling/`, `search/`) & Dual-Env Notebooks

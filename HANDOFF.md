@@ -2,8 +2,8 @@
 
 ## Snapshot
 
-- Updated: 2026-12-04. Branch: `feature/sentiment-stance-engine` (branched from `main` at `cff7ab1`).
-- Stopping point: Repositioned `Latent` from the legacy NUS CS5246 r/Singapore pipeline (archived on `main`, with `SingaRoar` hosting the standalone dashboard) into the **Multi-Dimensional Sentiment & Stance Engine**. Authored `docs/specs/sentiment-stance-engine-spec.md` and aligned `README.md`, `AGENTS.md`, `docs/README.md`, and `TODO.md`.
+- Updated: 2026-12-04. Branch: `main`.
+- Stopping point: Repositioned `Latent` from the legacy NUS CS5246 r/Singapore pipeline (preserved in Git history at `cff7ab1`, with `SingaRoar` hosting the standalone dashboard) into the **Multi-Dimensional Sentiment & Stance Engine**. Authored `docs/specs/sentiment-stance-engine-spec.md` and aligned `README.md`, `AGENTS.md`, `docs/README.md`, and `TODO.md`.
 - Working tree: Clean docs-only repositioning ready to commit and push.
 
 ## In-progress work

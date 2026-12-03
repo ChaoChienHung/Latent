@@ -5,7 +5,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Repositioning Notice (`feature/sentiment-stance-engine`)**: Latent originally served as a self-refinement of the NUS CS5246 Text Mining r/Singapore pipeline (archived intact on `main`; the standalone r/Singapore dashboard continues in [SingaRoar](https://github.com/ChaoChienHung/SingaRoar)). On this branch, Latent pivots into a dedicated **Multi-Dimensional Sentiment & Stance Engine** built for local-first inference across downstream applications.
+> **Repositioning Notice**: Latent originally served as a self-refinement of the NUS CS5246 Text Mining r/Singapore pipeline (preserved in Git history at `cff7ab1`; the standalone r/Singapore dashboard continues in [SingaRoar](https://github.com/ChaoChienHung/SingaRoar)). Latent now pivots on `main` into a dedicated **Multi-Dimensional Sentiment & Stance Engine** built for local-first inference across downstream applications.
 
 ---
 
@@ -45,7 +45,7 @@ Full schemas, API endpoints, and calibration contracts live in [docs/specs/senti
 - **Engine Spec**: [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md) — authoritative definition of input/output JSON schemas, dimensions, and evaluation contracts.
 - **Realtime vs. Batch Mode**: Low-latency single-item inference (for feed re-ranking) vs. throughput-oriented batch inference (for multi-platform polling corpora).
 - **Calibration**: Post-hoc probability scaling (e.g., temperature scaling) verified by ECE and Brier score so confidence values are meaningful downstream.
-- **Legacy Pipeline (`main`)**: The original NUS CS5246 r/Singapore 10-stage pipeline (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`), retained on `main` and kept untouched until archived or replaced.
+- **Legacy Pipeline**: The original NUS CS5246 r/Singapore 10-stage pipeline (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`), preserved in Git history (`cff7ab1`) and kept untouched on disk until archived or replaced.
 
 ---
 

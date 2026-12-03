@@ -1,8 +1,8 @@
 # Multi-Dimensional Sentiment & Stance Engine Specification
 
-This document is the authoritative specification for Latent's core **Multi-Dimensional Sentiment & Stance Engine** on `feature/sentiment-stance-engine`.
+This document is the authoritative specification for Latent's core **Multi-Dimensional Sentiment & Stance Engine**.
 
-> Legacy note: The NUS CS5246 r/Singapore analytics pipeline (`main`) remains archived in place (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`), while [SingaRoar](https://github.com/ChaoChienHung/SingaRoar) serves as the standalone r/Singapore analytics dashboard.
+> Legacy note: The NUS CS5246 r/Singapore analytics pipeline remains preserved in Git history (`cff7ab1`) and frozen in legacy folders (`data_scrape/`, `preprocessing/`, `modelling/`, `search/`, `backend/`, `frontend/`, `notebooks/`), while [SingaRoar](https://github.com/ChaoChienHung/SingaRoar) serves as the standalone r/Singapore analytics dashboard.
 
 ---
 

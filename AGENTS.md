@@ -1,6 +1,6 @@
 # AGENTS
 
-Root instructions and **repo-wide non-regression invariants** for Latent (`feature/sentiment-stance-engine`). Latent is pivoting from the legacy NUS CS5246 r/Singapore analytics pipeline (archived on `main`) into the **Multi-Dimensional Sentiment & Stance Engine**: a local-first Python NLP library, CLI, and API service outputting calibrated `stance(target)`, `valence`, `arousal_rage`, `substance`, and `sarcasm` predictions. Shared terminology, repository map, everyday workflow, and the only full documentation-ownership map live in [README.md](README.md); `docs/` classification and feature-to-doc routes live in [docs/README.md](docs/README.md).
+Root instructions and **repo-wide non-regression invariants** for Latent. Latent is pivoting from the legacy NUS CS5246 r/Singapore analytics pipeline (preserved in Git history at `cff7ab1`) into the **Multi-Dimensional Sentiment & Stance Engine**: a local-first Python NLP library, CLI, and API service outputting calibrated `stance(target)`, `valence`, `arousal_rage`, `substance`, and `sarcasm` predictions. Shared terminology, repository map, everyday workflow, and the only full documentation-ownership map live in [README.md](README.md); `docs/` classification and feature-to-doc routes live in [docs/README.md](docs/README.md).
 
 ## Commands
 
