@@ -2,6 +2,12 @@
 
 Root instructions and **repo-wide non-regression invariants** for Latent. Latent is pivoting from the legacy NUS CS5246 r/Singapore analytics pipeline (preserved in Git history at `cff7ab1`) into the **Multi-Dimensional Sentiment & Stance Engine**: a local-first Python NLP library, CLI, and API service outputting calibrated `stance(target)`, `valence`, `arousal_rage`, `substance`, and `sarcasm` predictions. Shared terminology, repository map, everyday workflow, and the only full documentation-ownership map live in [README.md](README.md); `docs/` classification and feature-to-doc routes live in [docs/README.md](docs/README.md).
 
+## Related
+
+- `README.md`: terminology, repository map, everyday workflow, and the full documentation-ownership map.
+- `docs/`: contracts, procedures, guides, and implementation notes; enter through `docs/README.md`.
+- `skills/`: portable task procedures (none yet); check triggers as described in Documentation & Skills below.
+
 ## Commands
 
 Run the engine unit tests, baseline evaluation, or relevant syntax checks before finishing:
@@ -18,7 +24,7 @@ make lint                                              # Legacy frontend ESLint
 
 ### Always
 
-- Read `README.md` (Terminology, Repository Map, Documentation ownership) and `docs/README.md` before editing; check `HANDOFF.md` and `git status --short` when resuming work.
+- **Enter through the indexes first (unconditional)**: before any non-trivial task, do both steps in Documentation & Skills (`docs/README.md` routes, `skills/` triggers) and read `README.md` (Terminology, Repository Map, Documentation ownership). When resuming work, read `HANDOFF.md` and check `git status --short`.
 - Read [docs/specs/sentiment-stance-engine-spec.md](docs/specs/sentiment-stance-engine-spec.md) before designing or implementing core engine modules, schemas, or evaluation scripts.
 - Read the matching subsystem rules before editing legacy CS5246 modules: [docs/rules/pipeline-rules.md](docs/rules/pipeline-rules.md) for Python modules and notebooks, [docs/rules/dashboard-rules.md](docs/rules/dashboard-rules.md) for `backend/` and `frontend/`.
 - **Preserve existing comments and docstrings** — do not remove documentation that is unrelated to your changes.
@@ -43,14 +49,12 @@ make lint                                              # Legacy frontend ESLint
 
 ## Documentation & Skills
 
-`docs/` contains:
+This file holds no task-to-document routes: they live in one place so they can grow without growing this file. No agent loads these folders automatically, so before any non-trivial task:
 
-- Specs (`specs/`): pipeline architecture and module layout, dashboard API/frontend/datasets
-- Must-follow conventions (`rules/`): pipeline (Python + notebooks) and dashboard (backend + frontend)
-- Step-by-step procedures (`workflows/`): running the pipeline and artifacts
-- Implementation notes (`tech/`): tech stack and models; and the portable agent pack (`agents/`)
+1. **`docs/`**: read `docs/README.md` and open every document it routes the task to. To add a route, edit `docs/README.md`, not this file.
+2. **`skills/`**: this repo has none yet. Once added, list triggers with `grep -H '^description:' skills/*/SKILL.md`; when a description's `Use when ...` matches, read that `SKILL.md` in full and follow it.
 
-Use [docs/README.md](docs/README.md) to find the relevant documents before editing. This repo has no `skills/` folder.
+Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones go in `skills/` (placement rules in `docs/README.md`).
 
 ## Repo-wide non-regression invariants
 
