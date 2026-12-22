@@ -8,5 +8,5 @@ python3 app/cli.py analyze-batch --input items.jsonl --output results.jsonl
 python3 app/cli.py serve --port 8100
 ```
 
-- **Pipeline**: word lists and rules ([pipeline.json](pipeline/pipeline.json)), the baseline every candidate must beat.
+- **Pipeline**: word lists and rules ([pipeline.json](pipeline.json)), the baseline every candidate must beat.
 - **In Python**: `LatentEngine` in [`engine.py`](engine.py); the HTTP service is in [`api.py`](api.py).

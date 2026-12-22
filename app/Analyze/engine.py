@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from app.core.pipeline import Runner, feature
+from app.core.runner import Runner, feature
 from app.core.schemas import AnalysisRequest, AnalysisResult
 
 
