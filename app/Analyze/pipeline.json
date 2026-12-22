@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "analysis": { "use": "Analysis/Lexicon/baseline" }
+    "analysis": { "use": "Analysis" }
   },
   "output": "analysis"
 }

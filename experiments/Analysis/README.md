@@ -9,4 +9,4 @@ Turns one text into all five dimensions.
 | Family | Description |
 | --- | --- |
 | [`Ollama/`](Ollama/README.md) | A local language model that answers in JSON |
-| `Lexicon/` | Word lists and rules; its code is in the [app](../../app/Analyze/README.md) |
+| `Lexicon/` | Word lists and rules; in use, as [`app/Analyze/nodes/Analysis/`](../../app/Analyze/nodes/Analysis/node.py) |
