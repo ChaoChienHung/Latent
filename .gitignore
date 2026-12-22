@@ -25,3 +25,14 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Experiments and app
+# Keep the settings and results of every run; leave out weights and training logs
+app/**/models/*/*/*/*/*
+!app/**/models/*/*/*/*/release.json
+experiments/**/runs/*/*
+!experiments/**/runs/*/settings.json
+!experiments/**/runs/*/events.log
+!experiments/**/runs/*/validation/
+!experiments/**/runs/*/test/
+experiments/cache/

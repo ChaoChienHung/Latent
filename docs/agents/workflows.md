@@ -11,4 +11,4 @@ Tool-agnostic workflow lifecycle (`Scope → Build → Eval → Schedule`) for d
 
 ## Candidate Workflows
 
-- **Baseline evaluation run**: run `python3 -m latent eval` on an expanded `eval/` set and compare with the last recorded metrics; Eval gate: 100% schema conformance and no unexplained drop in any dimension.
+- **Baseline evaluation run**: run `make eval` on an expanded set in `experiments/data/` and compare with the last recorded metrics; Eval gate: 100% schema conformance and no unexplained drop in any dimension.

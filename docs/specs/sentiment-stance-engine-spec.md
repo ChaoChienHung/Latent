@@ -144,21 +144,21 @@ Social media—especially Traditional Chinese / Taiwanese communities (PTT, Thre
 ### 3.4 CLI Interface
 
 ```bash
-latent analyze --text "..." --target "..." --lang zh-Hant --json
-latent analyze-batch --input items.jsonl --output results.jsonl --target "..."
+python3 app/cli.py analyze --text "..." --target "..." --lang zh-Hant --json
+python3 app/cli.py analyze-batch --input items.jsonl --output results.jsonl --target "..."
 ```
 
 ---
 
 ## 4. Model & Local-First Deployment Strategy
 
-Latent targets **zero-cloud-dependency local execution** with two interchangeable inference backends behind a unified `EngineBackend` interface:
+Latent targets **zero-cloud-dependency local execution** with two interchangeable tiers. Each is a variant in `experiments/Analysis/`; the one that wins becomes the pipeline in `app/Analyze/`:
 
 1. **Lightweight Encoder Tier (Default for Realtime & High-Throughput Batch)**:
    - Fine-tuned multilingual / Chinese-English transformer encoders (e.g., DeBERTa-v3 / RoBERTa / XLM-R variants) with multi-task heads or compact adapters for target-aware stance, valence, arousal/toxicity, substance, and sarcasm.
    - Supports ONNX / quantization for fast CPU or Apple Silicon MPS execution.
 2. **Local Small-LLM Teacher / Distillation Tier (Ollama / Quantized Local LLM)**:
-   - Structured JSON generation with explicit reasoning prompts used both as a high-recall teacher to bootstrap/distill labeled data and as an optional high-context fallback backend.
+   - Structured JSON generation with explicit reasoning prompts used both as a high-recall teacher to bootstrap/distill labeled data and as an optional high-context analyzer.
    - Strict schema validation and deterministic clamping guarantee outputs always conform to Section 3.3.
 
 ---
@@ -167,7 +167,7 @@ Latent targets **zero-cloud-dependency local execution** with two interchangeabl
 
 No model update is accepted without passing the reproducible evaluation suite:
 
-- **Evaluation Dataset (`eval/`)**:
+- **Evaluation Dataset (`experiments/data/`)**:
   - Curated **Traditional Chinese (`zh-Hant`) + cross-lingual (`en`)** benchmark covering news comments, social threads, and product/policy discussions.
   - Dedicated diagnostic slices for **sarcasm / irony**, **implicit target stance**, and **high-arousal rage-bait vs. calm critique**.
 - **Required Metrics**:

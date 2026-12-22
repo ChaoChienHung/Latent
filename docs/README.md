@@ -12,7 +12,7 @@ This page maps `docs/` by purpose and routes each feature to its starting docume
 
 | Feature / scope | Main folders | Start reading |
 | --- | --- | --- |
-| Multi-Dimensional Sentiment & Stance Engine | `latent/`, `eval/`, `tests/`, `docs/specs/` | `specs/sentiment-stance-engine-spec.md`, `TODO.md` |
+| Multi-Dimensional Sentiment & Stance Engine | `app/`, `experiments/`, `docs/specs/` | `specs/sentiment-stance-engine-spec.md`, `TODO.md` |
 | Agent collaboration | `agents/` | `agents/guardrails.md`, `agents/evals.md` |
 
 ## Classification & placement rules

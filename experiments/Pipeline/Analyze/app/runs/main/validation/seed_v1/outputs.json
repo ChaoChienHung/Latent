@@ -1,0 +1,796 @@
+{
+ "seed_01": {
+  "schema_version": "1.0",
+  "id": "seed_01",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "新版系統更新",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.3013,
+   "aspects": [
+    "stability"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.238
+ },
+ "seed_02": {
+  "schema_version": "1.0",
+  "id": "seed_02",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "訂閱方案調整",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.34,
+   "aspects": [
+    "pricing",
+    "quality"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.108
+ },
+ "seed_03": {
+  "schema_version": "1.0",
+  "id": "seed_03",
+  "lang_detected": "en",
+  "stance": {
+   "target": "app update",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.32,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.103
+ },
+ "seed_04": {
+  "schema_version": "1.0",
+  "id": "seed_04",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "新版系統更新",
+   "label": "support",
+   "score": 0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "positive",
+   "score": 0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.8838,
+   "aspects": [
+    "performance",
+    "ux"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.111
+ },
+ "seed_05": {
+  "schema_version": "1.0",
+  "id": "seed_05",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "隱私加密設計",
+   "label": "support",
+   "score": 0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "positive",
+   "score": 0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.645,
+   "aspects": [
+    "ux",
+    "privacy"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.108
+ },
+ "seed_06": {
+  "schema_version": "1.0",
+  "id": "seed_06",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "強制綁定方案",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.3333,
+   "confidence": 0.6667
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.8775,
+   "aspects": [
+    "pricing",
+    "ux"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.1
+ },
+ "seed_07": {
+  "schema_version": "1.0",
+  "id": "seed_07",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "新功能",
+   "label": "oppose",
+   "score": -0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "rage_bait",
+   "rage_bait_score": 0.98,
+   "toxicity_score": 0.93,
+   "confidence": 0.7775
+  },
+  "substance": {
+   "label": "low_value",
+   "score": 0.05,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.085
+ },
+ "seed_08": {
+  "schema_version": "1.0",
+  "id": "seed_08",
+  "lang_detected": "en",
+  "stance": {
+   "target": "pricing model",
+   "label": "oppose",
+   "score": -0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "rage_bait",
+   "rage_bait_score": 0.98,
+   "toxicity_score": 0.98,
+   "confidence": 0.7775
+  },
+  "substance": {
+   "label": "low_value",
+   "score": 0.05,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.089
+ },
+ "seed_09": {
+  "schema_version": "1.0",
+  "id": "seed_09",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "新版系統更新",
+   "label": "unrelated",
+   "score": 0.0,
+   "confidence": 0.84
+  },
+  "valence": {
+   "label": "positive",
+   "score": 0.6667,
+   "confidence": 0.7833
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "low_value",
+   "score": 0.1375,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.111
+ },
+ "seed_10": {
+  "schema_version": "1.0",
+  "id": "seed_10",
+  "lang_detected": "en",
+  "stance": {
+   "target": "database migration",
+   "label": "unrelated",
+   "score": 0.0,
+   "confidence": 0.84
+  },
+  "valence": {
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.55
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.44,
+   "aspects": [
+    "pricing"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.122
+ },
+ "seed_11": {
+  "schema_version": "1.0",
+  "id": "seed_11",
+  "lang_detected": "en",
+  "stance": {
+   "target": "query planner",
+   "label": "support",
+   "score": 0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "positive",
+   "score": 0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.94,
+   "aspects": [
+    "performance"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.157
+ },
+ "seed_12": {
+  "schema_version": "1.0",
+  "id": "seed_12",
+  "lang_detected": "en",
+  "stance": {
+   "target": "subscription fee",
+   "label": "oppose",
+   "score": -0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.8,
+   "aspects": [
+    "pricing"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.139
+ },
+ "seed_13": {
+  "schema_version": "1.0",
+  "id": "seed_13",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "新提案",
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.58
+  },
+  "valence": {
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.55
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.3612,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.086
+ },
+ "seed_14": {
+  "schema_version": "1.0",
+  "id": "seed_14",
+  "lang_detected": "en",
+  "stance": {
+   "target": "version 2.1 runtime",
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.58
+  },
+  "valence": {
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.55
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.42,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.094
+ },
+ "seed_15": {
+  "schema_version": "1.0",
+  "id": "seed_15",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "這套外掛",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.6,
+   "confidence": 0.76
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.6012,
+   "aspects": [
+    "stability",
+    "ux"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.09
+ },
+ "seed_16": {
+  "schema_version": "1.0",
+  "id": "seed_16",
+  "lang_detected": "en",
+  "stance": {
+   "target": "caching policy",
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.58
+  },
+  "valence": {
+   "label": "neutral",
+   "score": 0.0,
+   "confidence": 0.55
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.74,
+   "aspects": [
+    "performance",
+    "policy"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.12
+ },
+ "seed_17": {
+  "schema_version": "1.0",
+  "id": "seed_17",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "客服處理速度",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "low_value",
+   "score": 0.1437,
+   "aspects": []
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.085
+ },
+ "seed_18": {
+  "schema_version": "1.0",
+  "id": "seed_18",
+  "lang_detected": "en",
+  "stance": {
+   "target": "server reliability",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.44,
+   "aspects": [
+    "stability"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.094
+ },
+ "seed_19": {
+  "schema_version": "1.0",
+  "id": "seed_19",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "效能優化",
+   "label": "oppose",
+   "score": -0.65,
+   "confidence": 0.788
+  },
+  "valence": {
+   "label": "negative",
+   "score": -0.65,
+   "confidence": 0.8375
+  },
+  "arousal_rage": {
+   "label": "heated",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "conversational",
+   "score": 0.2762,
+   "aspects": [
+    "performance"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": true,
+   "confidence": 0.86,
+   "inversion_applied": true
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.08
+ },
+ "seed_20": {
+  "schema_version": "1.0",
+  "id": "seed_20",
+  "lang_detected": "zh-Hant",
+  "stance": {
+   "target": "加密架構",
+   "label": "support",
+   "score": 0.95,
+   "confidence": 0.884
+  },
+  "valence": {
+   "label": "positive",
+   "score": 0.95,
+   "confidence": 0.8825
+  },
+  "arousal_rage": {
+   "label": "calm",
+   "rage_bait_score": 0.08,
+   "toxicity_score": 0.05,
+   "confidence": 0.6875
+  },
+  "substance": {
+   "label": "informative",
+   "score": 0.8313,
+   "aspects": [
+    "stability",
+    "ux",
+    "privacy"
+   ]
+  },
+  "sarcasm": {
+   "is_sarcastic": false,
+   "confidence": 0.85,
+   "inversion_applied": false
+  },
+  "calibration": {
+   "calibrated": false,
+   "method": "heuristic_baseline"
+  },
+  "model_id": "latent-baseline-lexicon-v1",
+  "latency_ms": 0.102
+ }
+}

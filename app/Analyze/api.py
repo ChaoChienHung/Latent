@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 
-from latent.backend import EngineBackend, LexiconBaselineBackend
-from latent.schemas import (
+from app.Analyze.engine import LatentEngine
+from app.core.schemas import (
     AnalysisRequest,
     AnalysisResult,
     BatchAnalysisRequest,
@@ -13,9 +13,9 @@ from latent.schemas import (
 )
 
 
-def create_app(backend: EngineBackend | None = None) -> FastAPI:
-    """Build the FastAPI application bound to the supplied backend."""
-    active_backend: EngineBackend = backend or LexiconBaselineBackend()
+def create_app() -> FastAPI:
+    """Build the FastAPI application around the pipeline in use."""
+    engine = LatentEngine()
     application = FastAPI(
         title="Latent Sentiment & Stance Engine",
         version="0.1.0",
@@ -25,19 +25,17 @@ def create_app(backend: EngineBackend | None = None) -> FastAPI:
     def health() -> dict[str, str]:
         return {
             "status": "ok",
-            "model_id": active_backend.model_id,
+            "model_id": engine.model_id,
             "schema_version": "1.0",
         }
 
     @application.post("/v1/analyze", response_model=AnalysisResult)
     def analyze_endpoint(request: AnalysisRequest) -> AnalysisResult:
-        return active_backend.analyze(request)
+        return engine.analyze_request(request)
 
     @application.post("/v1/analyze/batch", response_model=BatchAnalysisResponse)
     def analyze_batch_endpoint(request: BatchAnalysisRequest) -> BatchAnalysisResponse:
-        return BatchAnalysisResponse(results=active_backend.analyze_batch(request.items))
+        return BatchAnalysisResponse(results=engine.analyze_batch(request.items))
 
     return application
 
-
-app = create_app()

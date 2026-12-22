@@ -4,19 +4,20 @@ from __future__ import annotations
 
 from typing import Literal
 
-from latent.backend import EngineBackend, LexiconBaselineBackend, create_backend
-from latent.schemas import AnalysisRequest, AnalysisResult
+from app.core.pipeline import Runner, feature
+from app.core.schemas import AnalysisRequest, AnalysisResult
 
 
 class LatentEngine:
-    """Main library entrypoint wrapping a pluggable EngineBackend."""
+    """Main library entrypoint: runs the pipeline chosen for Analyze."""
 
-    def __init__(self, backend: EngineBackend | None = None) -> None:
-        self.backend: EngineBackend = backend or LexiconBaselineBackend()
+    def __init__(self) -> None:
+        self.dag, nodes, weights = feature("Analyze")
+        self.runner = Runner(nodes, weights)
 
-    @classmethod
-    def from_name(cls, backend_name: str = "baseline", **kwargs: object) -> LatentEngine:
-        return cls(backend=create_backend(backend_name, **kwargs))
+    @property
+    def model_id(self) -> str:
+        return self.runner.module(self.dag["nodes"][self.dag["output"]]["use"]).MODEL_ID
 
     def analyze(
         self,
@@ -39,10 +40,10 @@ class LatentEngine:
         if request_id is not None:
             payload["id"] = request_id
         request = AnalysisRequest(**payload)
-        return self.backend.analyze(request)
+        return self.analyze_request(request)
 
     def analyze_request(self, request: AnalysisRequest) -> AnalysisResult:
-        return self.backend.analyze(request)
+        return AnalysisResult(**self.runner.run(self.dag, request.model_dump(mode="json"), {}))
 
     def analyze_batch(self, requests: list[AnalysisRequest]) -> list[AnalysisResult]:
-        return self.backend.analyze_batch(requests)
+        return [self.analyze_request(request) for request in requests]

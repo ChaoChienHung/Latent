@@ -1,0 +1,19 @@
+{
+ "settings": {
+  "pipeline": {
+   "nodes": {
+    "analysis": {
+     "use": "Analysis/Lexicon/baseline"
+    }
+   },
+   "output": "analysis"
+  },
+  "output": "analysis",
+  "code": {
+   "analysis": "d3ea6714ed6f683d8500235e97e4388f2a9da9adab120e4f51c2a3120065c330",
+   "app/core": "773a2fef8edc316f07a41b60f9a2acc04e0adc9d6793a2bf2d98e2c9f044195e"
+  }
+ },
+ "git_revision": "e539831429df538d7f74d81d1c41a488491fa0da",
+ "created": "2026-12-22T15:47:41+00:00"
+}

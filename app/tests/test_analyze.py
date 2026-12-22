@@ -11,12 +11,11 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from latent import LatentEngine, LexiconBaselineBackend
-from latent.api import create_app
-from latent.metrics import evaluate_dataset
-from latent.schemas import AnalysisRequest
-
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+from app.Analyze.api import create_app  # noqa: E402
+from app.Analyze.engine import LatentEngine  # noqa: E402
+from app.core.schemas import AnalysisRequest  # noqa: E402
 
 
 class TestLatentSchemas(unittest.TestCase):
@@ -33,7 +32,7 @@ class TestLatentSchemas(unittest.TestCase):
 
 class TestLexiconBaselineEngine(unittest.TestCase):
     def setUp(self) -> None:
-        self.engine = LatentEngine(backend=LexiconBaselineBackend())
+        self.engine = LatentEngine()
 
     def test_zh_hant_sarcasm_inversion(self):
         res = self.engine.analyze(
@@ -97,7 +96,7 @@ class TestLexiconBaselineEngine(unittest.TestCase):
 
 class TestFastAPIService(unittest.TestCase):
     def setUp(self) -> None:
-        self.client = TestClient(create_app(LexiconBaselineBackend()))
+        self.client = TestClient(create_app())
 
     def test_health_and_single_and_batch_endpoints(self):
         health = self.client.get("/health")
@@ -133,21 +132,12 @@ class TestFastAPIService(unittest.TestCase):
         self.assertEqual(results[1]["stance"]["label"], "unrelated")
 
 
-class TestEvalAndCLI(unittest.TestCase):
-    def test_seed_eval_metrics(self):
-        report = evaluate_dataset(REPO_ROOT / "eval" / "seed_v1.jsonl", LexiconBaselineBackend())
-        self.assertEqual(report["num_examples"], 20)
-        self.assertEqual(report["schema_conformance_rate"], 1.0)
-        self.assertGreaterEqual(report["dimensions"]["stance"]["macro_f1"], 0.7)
-        self.assertGreaterEqual(report["dimensions"]["valence"]["macro_f1"], 0.7)
-        self.assertGreaterEqual(report["sarcasm"]["sarcastic_slice_recall"], 0.8)
-
-    def test_cli_analyze_and_eval(self):
+class TestCLI(unittest.TestCase):
+    def test_cli_analyze(self):
         an = subprocess.run(
             [
                 sys.executable,
-                "-m",
-                "latent",
+                "app/cli.py",
                 "analyze",
                 "--text",
                 "這更新真是太棒了，修好一個 bug 多出三個新 bug 呢",
@@ -163,16 +153,6 @@ class TestEvalAndCLI(unittest.TestCase):
         parsed = json.loads(an.stdout)
         self.assertEqual(parsed["schema_version"], "1.0")
         self.assertTrue(parsed["sarcasm"]["is_sarcastic"])
-
-        ev = subprocess.run(
-            [sys.executable, "-m", "latent", "eval", "--dataset", "eval/seed_v1.jsonl", "--json"],
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        ev_parsed = json.loads(ev.stdout)
-        self.assertEqual(ev_parsed["schema_conformance_rate"], 1.0)
 
 
 if __name__ == "__main__":

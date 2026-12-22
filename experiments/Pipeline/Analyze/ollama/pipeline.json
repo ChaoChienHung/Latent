@@ -1,0 +1,6 @@
+{
+  "nodes": {
+    "analysis": { "use": "Analysis/Ollama/baseline", "model": "qwen2.5:7b" }
+  },
+  "output": "analysis"
+}

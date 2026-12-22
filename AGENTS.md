@@ -13,9 +13,8 @@ Root instructions and **repo-wide non-regression invariants** for Latent. Latent
 Run the engine unit tests, baseline evaluation, or relevant syntax checks before finishing:
 
 ```bash
-python3 -m unittest discover -s tests -v              # Core schema, baseline, API, CLI, and eval tests
-python3 -m latent eval --dataset eval/seed_v1.jsonl    # Reproducible F1, ECE, Brier, and latency report
-python3 -m py_compile latent/*.py                      # Syntax-check engine modules
+make test                                 # Schema, API, CLI, pipeline, and scoring tests
+make eval RUN=<name>                      # Reproducible F1, ECE, Brier, and latency report
 ```
 
 ## Boundaries
@@ -32,14 +31,14 @@ python3 -m py_compile latent/*.py                      # Syntax-check engine mod
 
 ### Ask first
 
-- Changing labels in `eval/` — these are hand-reviewed evaluation data.
+- Changing labels in `experiments/data/` — these are hand-reviewed evaluation data.
 - Installing new dependencies, deleting data, pushing, or deploying (unless already authorized by the task).
 - When a contract is ambiguous or a fix would cross subsystem boundaries into a large refactor: report verified facts and the smallest workable option, then ask for the missing decision.
 
 ### Never
 
 - Commit secrets, API keys, tokens, or credentials (e.g. `.env`).
-- **Commit local data or model files** — `*.csv`, `*.npz`, `*.npy`, `*.joblib`, and `__pycache__/` are gitignored. Only code, configs, docs, and `eval/` datasets go in version control.
+- **Commit local data or model files** — `*.csv`, `*.npz`, `*.npy`, `*.joblib`, and `__pycache__/` are gitignored. Only code, configs, docs, and `experiments/data/` go in version control.
 - Treat unassigned items in `TODO.md` or `REVIEW.md` as active work to resume.
 
 ## Documentation & Skills
@@ -61,9 +60,20 @@ Repo-specific procedures go in `docs/workflows/`; portable, self-contained ones 
 - **Commit messages**: Use conventional commits format: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`
 - **Branch naming**: `feature/<name>`, `fix/<name>`, `docs/<name>`
 
+## Experiments and app
+
+Layout and commands: [experiments/README.md](experiments/README.md) and [app/README.md](app/README.md).
+
+- `app/` never imports from `experiments/`. Experiments use `app/core/`, and the `app` baseline uses only the app's own nodes, so what is measured is what ships.
+- `app/<Feature>/pipeline/` holds exactly one pipeline. Candidates stay in `experiments/Pipeline/<Feature>/<candidate>/`.
+- Everything about a variant stays in its folder. Variants never import from each other, and a variant with a logged result is frozen: copy it to change it.
+- Change one node per comparison, and record the expectation before running.
+- A method enters `app/` only with a clear gain on a test set that was not used for tuning. The owner decides; copy it, and leave the variant in place.
+- Weights, private data, and caches never go into git. Ask before downloading models or datasets; state the source and size.
+
 ## Engineering discipline & tracking
 
-- **Turn repeated mistakes into executable constraints**: reproduce recurring bugs or review findings and add a targeted automated check in `tests/`. Reserve prose rules for judgments that cannot be checked reliably.
+- **Turn repeated mistakes into executable constraints**: reproduce recurring bugs or review findings and add a targeted automated check in `app/tests/` or beside the code in `experiments/`. Reserve prose rules for judgments that cannot be checked reliably.
 - **Documentation ownership**: [README.md](README.md) (Documentation ownership) is the only full map of which file owns what; elsewhere, link to it in one line. Update `docs/README.md` when routing changes and the `README.md` Repository Map only when a folder's responsibility changes.
 
 *This file is meant to evolve. Add rules as new patterns emerge.*
