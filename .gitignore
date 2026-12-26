@@ -36,3 +36,6 @@ experiments/**/runs/*/*
 !experiments/**/runs/*/validation/
 !experiments/**/runs/*/test/
 experiments/cache/
+
+# Private or machine-only notes
+/docs/local/
